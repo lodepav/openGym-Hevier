@@ -99,6 +99,26 @@ export function removeFolder(routines, name) {
   return routines.map(r => (folderOf(r) === name ? withFolder(r, null) : r))
 }
 
+/** A name for a copy of folder `name` that no folder has yet: "Push (Copy)", then "Push (Copy 2)"…,
+ *  the base cut so the whole name stays within FOLDER_MAX. */
+export function copyFolderName(name, taken, suffix = 'Copy') {
+  for (let n = 1; ; n++) {
+    const tail = ' (' + suffix + (n > 1 ? ' ' + n : '') + ')'
+    const v = cleanFolderName(name.slice(0, Math.max(1, FOLDER_MAX - tail.length)).trim() + tail)
+    if (!taken.includes(v)) return v
+  }
+}
+
+/** A copy of every routine in folder `name`, made by `copy` and put in folder `to`, which is shown
+ *  just below `name` (the folders laid out as blocks, as a move does). */
+export function duplicateFolder(routines, name, to, copy) {
+  const members = routines.filter(r => folderOf(r) === name)
+  if (!members.length) return routines
+  const order = folderNames(routines)
+  order.splice(order.indexOf(name) + 1, 0, to)
+  return reorderFolders([...routines, ...members.map(r => withFolder(copy(r), to))], order)
+}
+
 // A list kept in S, else the one this device kept before it moved into S.
 function readList(S, field, key) {
   if (Array.isArray(S?.[field])) return S[field]
