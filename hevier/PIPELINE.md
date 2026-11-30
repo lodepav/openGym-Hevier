@@ -26,6 +26,20 @@ D107 (Pause, the next exercise after the rest, the trophy switches) is built (20
 The fork's PRs and issues that 1.4.5 released (#807, #813, #815, #902, #905, #906, #931, #900,
 #903) were closed 2026-11-14; #901 is still open.
 
+**Checked 2026-11-30: v1.4.6 is about to be tagged.** `release-1.4.6` is at `97f0c9192`
+(2026-11-30), three commits past `c0c0414fe`, and the last of them is the pre-tag commit: iOS build
+83, Android versionCode 57, the API spec and Helm chart on 1.4.6, F-Droid changelogs, and the
+CHANGELOG's `## Unreleased` dated `## v1.4.6 (2026-11-30)`. No tag and no `release-1.4.7` branch
+yet. The other two commits are the Advent calendar's door 5 and the festive flame's Santa hat,
+nothing for the fork (Christmas stays out, D109). No dependency change since 2026-11-27, so the
+`typescript` devDependency is still the only new one. `upstream/main` is still `e4a68a94c`. A
+trial merge into `hevier/main` (`aa5de2dc5`, Go Hevier 3.5.3) conflicts in the same nine files as
+on 2026-11-27, and the rows in "Since 2026-11-23" still hold. The milestones and the fork's PRs
+were not rechecked (this session had no GitHub API access to upstream): run
+`node hevier/tools/upstream-status.mjs` before the merge. **Next:** once `v1.4.6` is tagged, merge
+it on `sync/v1.4.6` (CONFLICTS.md), drop S70 to S74 and S50 by taking upstream's side, and run
+`routine-check.sh` and `journey-check.sh`.
+
 **Checked 2026-11-27: still no v1.4.6 tag, ten test builds out.** `release-1.4.6` is at
 `c0c0414fe` (2026-11-26, iOS build 82, Android versionCode 56, the tenth test build), 164 commits
 past `770509e98` and 393 past v1.4.5. On 2026-11-24 the maintainer merged eleven work branches into
@@ -111,7 +125,7 @@ git branch -r | grep release-                        # new release branches?
 git show upstream/release-X.Y.Z:CHANGELOG.md | awk '/^## v1.4.1/{exit} {print}'   # since our base
 ```
 
-## What release-1.4.6 brings (2026-11-20, `da62470d3`; rechecked 2026-11-22 at `a087aaf33` and 2026-11-27 at `c0c0414fe`, not tagged yet)
+## What release-1.4.6 brings (2026-11-20, `da62470d3`; rechecked 2026-11-22 at `a087aaf33`, 2026-11-27 at `c0c0414fe` and 2026-11-30 at `97f0c9192`, dated v1.4.6 but not tagged yet)
 
 **Since 2026-11-23** (164 commits, read from the commit subjects and a trial merge into
 `hevier/main` with `git merge-tree`; the changelog's `## Unreleased` has 157 entries now):

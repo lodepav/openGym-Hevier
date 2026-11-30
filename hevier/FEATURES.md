@@ -25,6 +25,7 @@ Upstream's training logic stays as it is: progression, 1RM, recovery, sync and s
 | No ± steppers; values typed on the number pad | D4 | Fork |
 | Set-type sheet (W / F / D labels), with drops nested under their set | D5 | Fork |
 | Effort column, only when RIR/RPE is on | D6 | Fork |
+| Last time's effort: PREVIOUS and the routine page's LAST TIME end with last time's RPE or RIR (the other scale converted), and an unrated set's effort button shows it in grey | D6 | Fork |
 | Exercise block: picture, name and brand on one line; on the open exercise Swap, Note, History, Rest, Reorder and More, and + Set beside + Warm-up | D7, D127 | Fork |
 | Progression guidance behind ⋮ (Exercise settings), nothing about it on the card | D8 | Fork |
 | Swipe left deletes a set, with undo | D9 | Fork |
