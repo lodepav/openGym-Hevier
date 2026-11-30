@@ -2,6 +2,19 @@
 
 Written by hevier/tools/release-notes.mjs at each release (D52).
 
+## 3.5.3 · 2026-11-30
+
+Based on openGym 1.4.5.
+
+### Fixes and changes
+
+- duplicate a routine folder from its ⋯
+- happy-dom only in DOM test files, transform cache
+- docs caught up with release-1.4.6 at c0c0414fe
+- the upstream merge runs journey-check before and after
+- journey-check scripts J2 to J7
+- a scripted end-state check of J1 and the owner's journeys J8 and J8b
+
 ## 3.5.2 · 2026-11-24
 
 Based on openGym 1.4.5.
