@@ -73,7 +73,7 @@ Upstream's training logic stays as it is: progression, 1RM, recovery, sync and s
 | Routine editor: a drag handle on each exercise, + Set beside + Warm-up, the rest as a chip, a remove mark on each set, the brand on the name line; the exercise's note behind ⋮ → Note | D130 | Fork |
 | Routine page (read-only) before the editor | D37 | Fork |
 | The routine's page is the next session's plan: last time beside what each set opens with, warm-ups included; a tap on a weight or reps plans it for the next session only, without changing the routine; Today's card shows the same numbers | D128 | Fork |
-| Routine folders, reordered by their handles | D13 | Fork |
+| Routine folders, reordered by their handles, duplicated with their routines from a folder’s ⋯ | D13 | Fork |
 | Routines list: folders fold, each routine a row with its next planned day or when it was last done, the next one marked with an accent Start; a tap opens the next session's page, a long press or ⋯ moves, copies or deletes; + Routine, + Folder, Rotation, Empty workout and Explore at the end | D130 | Fork |
 | Planned backups for a routine exercise: the fork's ⋮ → Backups sheet and "Your backups" over upstream 1.4.2's field (in the routine editor's Replace; the workout's Swap lists your own swaps instead, D129) | D45 | Fork |
 | A gym's backups: the swap made at a gym is reused there | D46 | Offered (a comment on #1022, which asks for routines per gym; upstream 1.4.3 offers a slot's backups in the workout's ⋯, #649, not learned per gym) |

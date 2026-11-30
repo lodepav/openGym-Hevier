@@ -167,6 +167,20 @@ describe('hevier: routine folders and reordering', () => {
     expect(document.activeElement).toBe(container.querySelector('h1.hv-title'))   // not the body (the sixth audit, 2026-11-21)
   })
 
+  it('duplicating a folder copies its routines, names kept, just below it, with an Undo', () => {
+    render([R('p1', 'Push'), R('l1', 'Legs'), R('p2', 'Push')])
+    act(() => container.querySelector('.hv-folders .hv-fhead .iconbtn').click())
+    const menu = sheet()
+    act(() => item(menu, 'Duplicate Folder').click())
+    expect(heads()).toEqual(['My Routines (0)', 'Push (2)', 'Push (Copy) (2)', 'Legs (1)'])
+    const copies = useStore.getState().S.routines.filter(r => r.folder === 'Push (Copy)')
+    expect(copies.map(r => r.name)).toEqual(['R p1', 'R p2'])
+    expect(copies.some(r => ['p1', 'p2'].includes(r.id))).toBe(false)
+    expect(useUI.getState().toastMsg).toBe('Copied as “Push (Copy)”.')
+    act(() => useUI.getState().runToastAction())
+    expect(heads()).toEqual(['My Routines (0)', 'Push (2)', 'Legs (1)'])
+  })
+
   it('deleting a routine from its ⋯ hands the focus to the page’s heading', () => {
     render([R('a'), R('b')])
     act(() => container.querySelector('.hv-rrow [aria-label="More, R a"]').click())

@@ -25,7 +25,7 @@ import { nameSheet } from '../components/NameSheet.jsx'
 import { previewPath } from './RoutinePreview.jsx'
 import { discardActive } from '../components/HevyTabBar.jsx'
 import {
-  folderGroups, folderNames, reorderInGroup, reorderFolders, moveToFolder, renameFolder, deleteFolder, restoreFolder,
+  folderGroups, folderNames, reorderInGroup, reorderFolders, moveToFolder, renameFolder, deleteFolder, restoreFolder, copyFolderName, duplicateFolder,
   cleanFolderName, readEmptyFolders, writeEmptyFolders, readClosedFolders, writeClosedFolders, stillEmpty, folderOf, FOLDER_MAX,
 } from '../lib/routine-folders.js'
 
@@ -133,6 +133,21 @@ export default function WorkoutTab() {
       { icon: 'plus', label: t('New Folder'), onClick: () => newFolder(n => moveTo(r, n)) },
     ],
   })
+  // The folder and its routines, the copies keeping their names; an empty folder copies as an empty one.
+  const dupFolder = name => {
+    const to = copyFolderName(name, folderNames(S.routines, empty), t('Copy'))
+    let made = []
+    update(s => {
+      const before = new Set(s.routines.map(r => r.id))
+      s.routines = duplicateFolder(s.routines, name, to, r => ({ ...copyRoutineHere(r, t('Copy')), name: r.name }))
+      made = s.routines.filter(r => !before.has(r.id)).map(r => r.id)
+    })
+    if (!made.length) setEmpty([...empty, to])
+    useUI.getState().toast(t('Copied as “{0}”.', to), { action: t('Undo'), onAction: () => update(s => {
+      for (const id of made) if (s.routines.some(x => x.id === id)) deleteRoutine(s, id)
+      writeEmptyFolders(s, readEmptyFolders(s).filter(n => n !== to))
+    }) })
+  }
   const folderMore = name => { const f = groups.slice(1).findIndex(g => g.name === name); menuSheet({
     title: name,
     items: [
@@ -149,6 +164,7 @@ export default function WorkoutTab() {
         },
       }) },
       // With an Undo, as a routine's delete has (Plan.jsx deleteRoutineWithUndo).
+      { icon: 'copy', label: t('Duplicate Folder'), onClick: () => dupFolder(name) },
       { icon: 'trash', label: t('Delete Folder'), sub: t('Its routines move to My Routines'), danger: true, onClick: () => {
         let snap = null
         update(s => { snap = deleteFolder(s, name) })

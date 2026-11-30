@@ -2,7 +2,7 @@ import { afterEach, describe, it, expect, vi } from 'vitest'
 import {
   folderGroups, folderNames, reorderInGroup, reorderFolders, moveToFolder, renameFolder, removeFolder,
   cleanFolderName, stillEmpty, readEmptyFolders, writeEmptyFolders, readClosedFolders, writeClosedFolders, moveFoldersIntoS,
-  deleteFolder, restoreFolder, FOLDERS_KEY, CLOSED_KEY,
+  deleteFolder, restoreFolder, copyFolderName, duplicateFolder, FOLDERS_KEY, CLOSED_KEY,
 } from './routine-folders.js'
 import { mergeStates, stampChange } from '../../lib/sync-merge.js'
 
@@ -11,6 +11,24 @@ const ids = list => list.map(r => r.id)
 
 describe('hevier routine folders', () => {
   const list = [R('a'), R('p1', 'Push'), R('b'), R('l1', 'Legs'), R('p2', 'Push')]
+
+  it('names a folder copy with the first free number, within the length cap', () => {
+    expect(copyFolderName('Push', ['Push', 'Legs'])).toBe('Push (Copy)')
+    expect(copyFolderName('Push', ['Push', 'Push (Copy)', 'Push (Copy 2)'])).toBe('Push (Copy 3)')
+    const long = 'x'.repeat(40)
+    expect(copyFolderName(long, [long])).toBe('x'.repeat(33) + ' (Copy)')
+    expect(copyFolderName(long, [long]).length).toBe(40)
+  })
+
+  it('duplicates a folder just below it, the originals untouched', () => {
+    let n = 0
+    const out = duplicateFolder(list, 'Push', 'Push (Copy)', r => ({ ...r, id: r.id + 'c' + ++n }))
+    expect(ids(out)).toEqual(['a', 'b', 'p1', 'p2', 'p1c1', 'p2c2', 'l1'])
+    expect(out.slice(4, 6).map(r => r.folder)).toEqual(['Push (Copy)', 'Push (Copy)'])
+    expect(out.filter(r => list.includes(r))).toHaveLength(5)
+    expect(folderNames(out)).toEqual(['Push', 'Push (Copy)', 'Legs'])
+    expect(duplicateFolder(list, 'Nope', 'x', r => r)).toBe(list)
+  })
 
   it('groups My Routines first, then folders in the order of their first routine', () => {
     expect(folderGroups(list)).toEqual([
