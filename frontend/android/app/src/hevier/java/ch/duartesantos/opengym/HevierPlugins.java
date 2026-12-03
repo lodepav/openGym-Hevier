@@ -31,5 +31,7 @@ final class HevierPlugins {
         activity.registerFlavorPlugin(HevierIconPlugin.class);
         // Hevy's login screen, the session the export to Hevy sends workouts with (D138).
         activity.registerFlavorPlugin(HevierHevyLoginPlugin.class);
+        // What plays on the phone, with its controls, on the heart rate page (D152).
+        activity.registerFlavorPlugin(HevierMediaSessionPlugin.class);
     }
 }

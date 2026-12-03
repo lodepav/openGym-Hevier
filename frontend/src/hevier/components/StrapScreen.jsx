@@ -1,6 +1,7 @@
 // [hevier] The strap's heart rate full screen (hevier/DECISIONS.md D80): a tap on the heart rate in
 // the workout's header opens it. The heart rate large, its zone, the zone bar with a marker, this workout's average and
 // highest, and the time in each zone; with a set's timer running (D53), that set's time on top.
+// At the bottom, what plays on the phone, when switched on (D152).
 // The zones are hevier/lib/hr-zones.js's, from the maximum in S.hvHrMax.
 import { useEffect, useState } from 'react'
 import { t, exerciseNameFor, exerciseNameClass } from '../../lib/i18n.js'
@@ -13,6 +14,7 @@ import { liveBpm } from '../lib/hr-strap.js'
 import { ZONES, maxHr, zoneOf, zoneFloors, zoneTimes, summary, MAX_OK, YEAR_OK } from '../lib/hr-zones.js'
 import { RUN, runningSec, goalLeft } from '../lib/set-timer.js'
 import { elapsedClock, durationWords } from '../lib/elapsed.js'
+import MediaCard from './MediaCard.jsx'
 
 /** The set whose timer runs (D53): `{ name, sec, left }`, or null. A hold on the big clock (D89)
  *  counts down there, so it counts down here too (`left` true), and ends with it. */
@@ -120,6 +122,7 @@ function Screen({ close }) {
       <div><b>{sum?.avg ?? '–'}</b><span>{t('Avg heart rate')}</span></div>
       <div><b>{sum?.max ?? '–'}</b><span>{t('Max heart rate')}</span></div>
     </div>
+    <MediaCard now={now} />
   </div>
 }
 

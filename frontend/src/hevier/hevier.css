@@ -82,6 +82,21 @@
 :root[data-ui="hevier"] .hv-hrscreen-sum div{display:flex;flex-direction:column;align-items:center;gap:2px}
 :root[data-ui="hevier"] .hv-hrscreen-sum b{font-size:32px;font-weight:600;font-variant-numeric:tabular-nums}
 :root[data-ui="hevier"] .hv-hrscreen-sum span{color:var(--label-2);font-size:14px}
+/* D152: the music card under the heart rate page's summary, one row and a thin progress bar. */
+:root[data-ui="hevier"] .hv-media{display:grid;grid-template-columns:52px minmax(0,1fr) auto;align-items:center;column-gap:12px;row-gap:10px;padding:12px 8px 14px 14px;border-radius:var(--r-card);background:var(--bg);box-shadow:var(--hv-card-line)}
+:root[data-ui="hevier"] .hv-media-art{width:52px;height:52px;border-radius:10px;object-fit:cover;background:var(--surface);display:flex;align-items:center;justify-content:center;color:var(--label-2)}
+:root[data-ui="hevier"] .hv-media-art.icon{object-fit:contain;padding:8px}
+:root[data-ui="hevier"] .hv-media-text{display:flex;flex-direction:column;gap:2px;min-width:0}
+:root[data-ui="hevier"] .hv-media-text b,:root[data-ui="hevier"] .hv-media-text span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:root[data-ui="hevier"] .hv-media-text b{font-weight:600}
+:root[data-ui="hevier"] .hv-media-text span{color:var(--label-2);font-size:14px}
+:root[data-ui="hevier"] .hv-media-btns{display:flex}
+:root[data-ui="hevier"] .hv-media-btns button{width:48px;height:48px;display:flex;align-items:center;justify-content:center;border:0;border-radius:50%;background:none;color:var(--label)}
+:root[data-ui="hevier"] .hv-media-btns button:disabled{color:var(--label-3)}
+:root[data-ui="hevier"] .hv-media-btns svg{width:24px;height:24px}
+:root[data-ui="hevier"] .hv-media-prev svg{transform:scaleX(-1)}
+:root[data-ui="hevier"] .hv-media-bar{grid-column:1 / -1;height:3px;margin-right:6px;border-radius:2px;background:var(--sep);overflow:hidden}
+:root[data-ui="hevier"] .hv-media-bar i{display:block;height:100%;background:var(--label);border-radius:2px}
 :root[data-ui="hevier"] .hv-field{display:flex;flex-direction:column;gap:6px}
 :root[data-ui="hevier"] .hv-field span{color:var(--label-2);font-size:14px}
 :root[data-ui="hevier"] .hv-namesheet .row .btn{width:auto;flex:1}
