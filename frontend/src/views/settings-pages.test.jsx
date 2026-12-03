@@ -298,6 +298,7 @@ describe('the search lands on a row', () => {
     'equipment: Home', // the name of this test's equipment profile
     'about: Rate openGym on the App Store', 'about: Buy me a coffee', 'about: Ko-fi', 'about: GitHub Sponsors', // links out of the app
     'gym: Checking…', // the page loading
+    'themes: Advent calendar', // [hevier] S75: shown only in December, and the search has no row for it
     'gym-find: Current location', // a search result, not a setting
     'voice: Try it', // plays a sample
     'zepp: Install the watch app', // a link to the install guide
