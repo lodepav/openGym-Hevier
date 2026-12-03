@@ -51,7 +51,7 @@ api	content-type@2.1.0
 api	cookie-signature@1.2.2
 api	cookie@0.7.2
 api	cors@2.8.6
-api	cross-spawn@7.0.6
+api	cross-spawn@7.1.2
 api	debug@4.4.3
 api	depd@2.0.0
 api	dunder-proto@1.0.1
@@ -175,7 +175,7 @@ frontend	@ionic/utils-stream@3.1.7
 frontend	@ionic/utils-subprocess@3.0.1
 frontend	@ionic/utils-terminal@2.3.5
 frontend	@isaacs/fs-minipass@4.0.1
-frontend	@isaacs/nonrecursive-glob-match@1.0.3
+frontend	@isaacs/nonrecursive-glob-match@1.1.0
 frontend	@jridgewell/resolve-uri@3.1.2
 frontend	@jridgewell/sourcemap-codec@1.5.5
 frontend	@jridgewell/trace-mapping@0.3.31
@@ -228,7 +228,7 @@ frontend	boolbase@2.0.0
 frontend	bplist-creator@0.1.0
 frontend	bplist-parser@0.3.1
 frontend	bplist-parser@0.3.2
-frontend	brace-expansion@5.0.12
+frontend	brace-expansion@5.1.2
 frontend	buffer-crc32@0.2.13
 frontend	buffer-image-size@0.6.4
 frontend	chai@6.3.0
@@ -238,7 +238,7 @@ frontend	color-name@1.1.4
 frontend	commander@12.1.0
 frontend	convert-source-map@2.0.0
 frontend	cookie@1.1.1
-frontend	cross-spawn@7.0.6
+frontend	cross-spawn@7.1.2
 frontend	css-select@7.0.0
 frontend	css-what@8.0.0
 frontend	cssom@0.5.0
@@ -268,7 +268,7 @@ frontend	fdir@6.5.0
 frontend	fs-extra@11.3.6
 frontend	fs-extra@9.1.0
 frontend	fsevents@2.3.3	install-script
-frontend	glob@14.0.3
+frontend	glob@14.0.6
 frontend	graceful-fs@4.2.11
 frontend	happy-dom@21.0.4
 frontend	has-flag@4.0.0
@@ -308,7 +308,7 @@ frontend	lru-cache@11.5.3
 frontend	magic-string@0.30.21
 frontend	magicast@0.5.4
 frontend	make-dir@4.0.0
-frontend	minimatch@11.0.3
+frontend	minimatch@11.0.10
 frontend	minipass@7.1.3
 frontend	minizlib@3.1.0
 frontend	ms@2.1.3
@@ -329,8 +329,8 @@ frontend	postcss@8.5.31
 frontend	prompts@2.4.2
 frontend	pure-rand@8.4.2
 frontend	react-dom@19.3.1
-frontend	react-router-dom@7.18.4
-frontend	react-router@7.18.4
+frontend	react-router-dom@7.18.7
+frontend	react-router@7.18.7
 frontend	react@19.3.1
 frontend	readable-stream@3.6.2
 frontend	rimraf@6.1.3
@@ -339,7 +339,7 @@ frontend	safe-buffer@5.2.1
 frontend	sax@1.1.4
 frontend	scheduler@0.28.0
 frontend	semver@7.8.5
-frontend	set-cookie-parser@2.7.2
+frontend	set-cookie-parser@2.7.3
 frontend	shebang-command@2.0.0
 frontend	shebang-regex@3.0.0
 frontend	siginfo@2.0.0
@@ -356,7 +356,7 @@ frontend	string-width@4.2.3
 frontend	string_decoder@1.3.0
 frontend	strip-ansi@6.0.1
 frontend	supports-color@7.2.0
-frontend	tar@7.5.21
+frontend	tar@7.5.24
 frontend	through2@4.0.2
 frontend	tinybench@2.9.0
 frontend	tinyexec@1.3.1
@@ -376,7 +376,7 @@ frontend	whatwg-mimetype@3.0.0
 frontend	which@2.0.2
 frontend	why-is-node-running@2.3.0
 frontend	wrap-ansi@7.0.0
-frontend	ws@8.21.3
+frontend	ws@8.23.1
 frontend	xcode@3.0.1
 frontend	xml2js@0.6.2
 frontend	xmlbuilder@11.0.1
@@ -441,7 +441,7 @@ mcp	convert-source-map@2.0.0
 mcp	cookie-signature@1.2.2
 mcp	cookie@0.7.2
 mcp	cors@2.8.6
-mcp	cross-spawn@7.0.6
+mcp	cross-spawn@7.1.2
 mcp	debug@4.4.3
 mcp	depd@2.0.0
 mcp	detect-libc@2.1.2
