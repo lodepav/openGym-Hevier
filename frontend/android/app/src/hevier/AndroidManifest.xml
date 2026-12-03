@@ -26,7 +26,9 @@
      D123 adds launcher aliases of its own, one per offered accent besides the green IconDefault, all
      off by default; HevierIconPlugin keeps exactly one on.
      Garmin's Connect IQ binding service is removed too (D106, 2026-11-15): the SDK exports it to any
-     app with no permission, so the Garmin watch link is off in the fork and its settings hidden. -->
+     app with no permission, so the Garmin watch link is off in the fork and its settings hidden.
+     D152's music card declares a notification listener, which only the system binds and which reads
+     no notification: Android shows other apps' media sessions only through one the user gave access. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
     <application>
@@ -125,6 +127,16 @@
             android:name=".HevierHrStrapService"
             android:exported="false"
             android:foregroundServiceType="connectedDevice" />
+        <!-- D152: Android shows other apps' media sessions only to an app whose notification listener
+             the user gave access; this one reads no notification. Only the system can bind it. -->
+        <service
+            android:name=".HevierMediaListenerService"
+            android:exported="true"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
         <receiver android:name=".GymReminderBootReceiver" tools:node="remove" />
         <!-- D138: hevy.com's login page for the export to Hevy, opened only by HevierHevyLoginPlugin. -->
         <activity
@@ -149,6 +161,12 @@
     <queries>
         <provider android:authorities="io.github.lodepav.openbite.phase" />
         <provider android:authorities="io.github.lodepav.openbite.develop.phase" />
+        <!-- D152: the music card names the app that plays and shows its icon. Every player has a
+             launcher entry; not all have a media browser or button receiver (Chrome has neither). -->
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
     </queries>
     <uses-permission android:name="android.permission.CAMERA" tools:node="remove" />
     <!-- D106: no microphone. Recording a voice clip is hidden; picking an audio file stays. -->

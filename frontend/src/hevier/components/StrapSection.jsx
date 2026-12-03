@@ -4,13 +4,14 @@
 import { useEffect, useState } from 'react'
 import { t } from '../../lib/i18n.js'
 import { useUI } from '../../store/useUI.js'
-import { Section, Row } from '../../components/ui.jsx'
+import { Section, Row, Switch } from '../../components/ui.jsx'
 import { plugin, loadStrap, saveStrap, onStrapChange, liveStrap, onLive, lastError } from '../lib/hr-strap-run.js'
 import { liveBpm } from '../lib/hr-strap.js'
 import { maxHr } from '../lib/hr-zones.js'
 import { zonesSheet } from './StrapScreen.jsx'
 import { healthStatus, loadHealth, onHealthChange } from '../../lib/health-sync.js'
 import { useStore } from '../../store/useStore.js'
+import { musicOn, setMusicOn, accessGranted, openAccess, onResume } from '../lib/media-session-run.js'
 
 const toast = msg => useUI.getState().toast(msg)
 
@@ -65,6 +66,31 @@ export function ScanSheet({ close }) {
 
 export const scanSheet = () => useUI.getState().openSheet(close => <ScanSheet close={close} />)
 
+/** D152: the music card on the heart rate page, switched on per phone; it needs notification access,
+ *  checked again each time the app comes back from Android's settings. */
+function MusicRow() {
+  const [on, setOn] = useState(musicOn)
+  const [granted, setGranted] = useState(null)
+  useEffect(() => {
+    let live = true
+    const check = () => accessGranted().then(g => { if (live) setGranted(g) })
+    check()
+    const off = onResume(check)
+    return () => { live = false; off() }
+  }, [])
+  const flip = v => {
+    setMusicOn(v)
+    setOn(v)
+    if (v && granted === false) openAccess()
+  }
+  const missing = on && granted === false
+  return <Row icon="speaker" title={t('Show music controls')}
+    subtitle={missing ? t('Needs notification access. Only what plays is read.') : t('What plays on the phone, with play, pause and skip, on the heart rate page.')}>
+    {missing && <button type="button" className="btn sm" onClick={openAccess}>{t('Allow')}</button>}
+    <Switch checked={on} onChange={flip} />
+  </Row>
+}
+
 export default function StrapSection() {
   const [bt, setBt] = useState(null)
   const [strap, setStrap] = useState(null)
@@ -104,6 +130,7 @@ export default function StrapSection() {
       onClick={scanSheet} />
     {strap && <Row icon="gauge" title={t('Heart rate zones')} accessory="chevron" onClick={zonesSheet}
       subtitle={(m => (m ? (m.from === 'set' ? t('Maximum {0} bpm, yours', m.bpm) : t('Maximum {0} bpm, estimated from your age', m.bpm)) : t('Set your age or maximum heart rate')))(maxHr(hrMax))} />}
+    {strap && <MusicRow />}
     {strap && <Row icon="trash" danger title={t('Forget strap')} onClick={async () => { await saveStrap(null); toast(t('Strap forgotten')) }} />}
   </Section>
 }

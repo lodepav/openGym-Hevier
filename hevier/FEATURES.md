@@ -186,6 +186,7 @@ Upstream's training logic stays as it is: progression, 1RM, recovery, sync and s
 | Health Connect as the only source of weigh-ins | D32 | Offered (#1088, issue; PR #1362) |
 | Heart rate recorded live from a Bluetooth strap | D79 | Offered (#1080, issue) |
 | Heart rate full screen with zones and the cardio set's time | D80 | Offered (#1080, with D79) |
+| Music card on the heart rate page: what plays, with play, pause and skip (Android, opt-in) | D152 | Fork |
 | Month widget on the home screen | D44 | Fork (upstream 1.4.5 has its own Android widgets and workout notification, beside the fork's, D110) |
 | Smaller APK: no barcode scanner, R8 shrinking | D50 | Fork (the scanner serves the gym check-in the fork hides) |
 | A newer version offers itself in the app, with Install and Not now | D77 | Offered (#1098) |

@@ -84,6 +84,7 @@ there before changing anything a line touches. After adding or rewording a decis
 - **D78** Add Exercise asks where: Insert after the current exercise, or Add to end.
 - **D79** A Bluetooth heart-rate strap, picked once, is recorded live during every workout, and its readings replace Health Connect's for that workout.
 - **D80** The strap's heart rate full screen, with zones.
+- **D152** A music card on the heart rate page, Android only, switched on per phone.
 - **D81** A list of every exercise with strength levels, by the level reached.
 - **D82** The PREVIOUS column and the sets a routine opens with read last time on the same machine.
 - **D83** The boot screen in the fork's look: upstream's barbell in Hevy blue on AMOLED black.
