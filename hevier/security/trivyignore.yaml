@@ -14,3 +14,80 @@ vulnerabilities:
     purls: ["pkg:npm/picomatch@4.0.7", "pkg:npm/picomatch@2.3.2"]
     statement: HIGH, no fixed version yet; dev tooling only (vitest's file globbing in mcp/, the Zepp watch build tools), matches our own glob patterns, never shipped in the APK
     expired_at: 2027-01-18
+  # tar's fixes are only in tar 8; @capacitor/cli 8 and 9 and the Zepp toolchain's pacote ask for tar 7.
+  - id: CVE-2026-140230
+    purls: ["pkg:npm/tar@7.5.24"]
+    statement: fixed only in tar 8; dev tooling only (@capacitor/cli unpacks its own bundled templates, pacote in the Zepp watch build tools), never shipped in the APK
+    expired_at: 2027-01-17
+  - id: CVE-2026-140231
+    purls: ["pkg:npm/tar@7.5.24"]
+    statement: fixed only in tar 8; dev tooling only (@capacitor/cli unpacks its own bundled templates, pacote in the Zepp watch build tools), never shipped in the APK
+    expired_at: 2027-01-17
+  - id: CVE-2026-140234
+    purls: ["pkg:npm/tar@7.5.24"]
+    statement: fixed only in tar 8; dev tooling only (@capacitor/cli unpacks its own bundled templates, pacote in the Zepp watch build tools), never shipped in the APK
+    expired_at: 2027-01-17
+  - id: CVE-2026-140235
+    purls: ["pkg:npm/tar@7.5.24"]
+    statement: fixed only in tar 8; dev tooling only (@capacitor/cli unpacks its own bundled templates, pacote in the Zepp watch build tools), never shipped in the APK
+    expired_at: 2027-01-17
+  - id: CVE-2026-140236
+    purls: ["pkg:npm/tar@7.5.24"]
+    statement: fixed only in tar 8; dev tooling only (@capacitor/cli unpacks its own bundled templates, pacote in the Zepp watch build tools), never shipped in the APK
+    expired_at: 2027-01-17
+  - id: CVE-2026-140237
+    purls: ["pkg:npm/tar@7.5.24"]
+    statement: fixed only in tar 8; dev tooling only (@capacitor/cli unpacks its own bundled templates, pacote in the Zepp watch build tools), never shipped in the APK
+    expired_at: 2027-01-17
+  - id: CVE-2026-140238
+    purls: ["pkg:npm/tar@7.5.24"]
+    statement: fixed only in tar 8; dev tooling only (@capacitor/cli unpacks its own bundled templates, pacote in the Zepp watch build tools), never shipped in the APK
+    expired_at: 2027-01-17
+  - id: CVE-2026-140239
+    purls: ["pkg:npm/tar@7.5.24"]
+    statement: fixed only in tar 8; dev tooling only (@capacitor/cli unpacks its own bundled templates, pacote in the Zepp watch build tools), never shipped in the APK
+    expired_at: 2027-01-17
+  - id: CVE-2026-140240
+    purls: ["pkg:npm/tar@7.5.24"]
+    statement: fixed only in tar 8; dev tooling only (@capacitor/cli unpacks its own bundled templates, pacote in the Zepp watch build tools), never shipped in the APK
+    expired_at: 2027-01-17
+  - id: CVE-2026-140241
+    purls: ["pkg:npm/tar@7.5.24"]
+    statement: fixed only in tar 8; dev tooling only (@capacitor/cli unpacks its own bundled templates, pacote in the Zepp watch build tools), never shipped in the APK
+    expired_at: 2027-01-17
+  - id: CVE-2026-140244
+    purls: ["pkg:npm/tar@7.5.24"]
+    statement: fixed only in tar 8; dev tooling only (@capacitor/cli unpacks its own bundled templates, pacote in the Zepp watch build tools), never shipped in the APK
+    expired_at: 2027-01-17
+  - id: CVE-2026-140245
+    purls: ["pkg:npm/tar@7.5.24"]
+    statement: fixed only in tar 8; dev tooling only (@capacitor/cli unpacks its own bundled templates, pacote in the Zepp watch build tools), never shipped in the APK
+    expired_at: 2027-01-17
+  - id: CVE-2026-140246
+    purls: ["pkg:npm/tar@7.5.24"]
+    statement: fixed only in tar 8; dev tooling only (@capacitor/cli unpacks its own bundled templates, pacote in the Zepp watch build tools), never shipped in the APK
+    expired_at: 2027-01-17
+  - id: CVE-2026-140247
+    purls: ["pkg:npm/tar@7.5.24"]
+    statement: fixed only in tar 8; dev tooling only (@capacitor/cli unpacks its own bundled templates, pacote in the Zepp watch build tools), never shipped in the APK
+    expired_at: 2027-01-17
+  - id: CVE-2026-140248
+    purls: ["pkg:npm/tar@7.5.24"]
+    statement: fixed only in tar 8; dev tooling only (@capacitor/cli unpacks its own bundled templates, pacote in the Zepp watch build tools), never shipped in the APK
+    expired_at: 2027-01-17
+  - id: CVE-2026-140249
+    purls: ["pkg:npm/tar@7.5.24"]
+    statement: fixed only in tar 8; dev tooling only (@capacitor/cli unpacks its own bundled templates, pacote in the Zepp watch build tools), never shipped in the APK
+    expired_at: 2027-01-17
+  - id: CVE-2026-140250
+    purls: ["pkg:npm/tar@7.5.24"]
+    statement: fixed only in tar 8; dev tooling only (@capacitor/cli unpacks its own bundled templates, pacote in the Zepp watch build tools), never shipped in the APK
+    expired_at: 2027-01-17
+  - id: CVE-2026-140251
+    purls: ["pkg:npm/tar@7.5.24"]
+    statement: fixed only in tar 8; dev tooling only (@capacitor/cli unpacks its own bundled templates, pacote in the Zepp watch build tools), never shipped in the APK
+    expired_at: 2027-01-17
+  - id: CVE-2026-140252
+    purls: ["pkg:npm/tar@7.5.24"]
+    statement: fixed only in tar 8; dev tooling only (@capacitor/cli unpacks its own bundled templates, pacote in the Zepp watch build tools), never shipped in the APK
+    expired_at: 2027-01-17
