@@ -154,3 +154,4 @@ there before changing anything a line touches. After adding or rewording a decis
 - **D148** The ninth critique's and audit's visible changes.
 - **D149** The tenth critique's and audit's visible changes.
 - **D150** The owner's corrections to D148 and D149.
+- **D151** An upstream release is merged only for a real gain; single fixes come over between merges, and every release is still read.

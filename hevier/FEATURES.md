@@ -205,6 +205,7 @@ Upstream's training logic stays as it is: progression, 1RM, recovery, sync and s
 | APK checks: certificate, signature scheme, debuggable flag, permissions, native libraries, exported components | D38 | Offered (#1077, issue) |
 | The Zepp toolchain's vulnerable dependencies lifted with npm overrides | S55 | Offered (#1090; S55 goes when merged) |
 | Own version and changelog, release script, GitHub release the updater reads | D52 | Fork |
+| Upstream releases merged only for a real gain, single fixes cherry-picked as Ported, every release still read and weighed | D151 | Fork |
 
 ## No fork code
 

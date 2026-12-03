@@ -26,6 +26,32 @@ D107 (Pause, the next exercise after the rest, the trophy switches) is built (20
 The fork's PRs and issues that 1.4.5 released (#807, #813, #815, #902, #905, #906, #931, #900,
 #903) were closed 2026-11-14; #901 is still open.
 
+**v1.4.6 is tagged** (2026-11-30, at `97f0c9192`, the commit checked below; `upstream/main` is
+there too). **Weighed 2026-12-03** (CONFLICTS.md, "Whether to merge at all"; seams no longer
+count). *For:* fixes in logic the fork reuses unedited: progression no longer restarts on a set
+added or dropped under double or steady progression (#1530, `progression.js`); rest-pause's first
+set is a work set, counted in volume and records (#1252, `history.js`, `workout-model.js`); one
+set's new weight carries on only to later sets with the same weight, so a pyramid keeps its shape
+(#1166, `history.js`); a session opens on the gym's own dumbbells (`dumbbells.js`,
+`session-start.js`); per side with bands keeps the bands (#1351); the cable assisted leg curl
+counts as help (#1220); Save as routine keeps drop sets and per side (#1261); Android's rest
+crash and silent rest end (#1453, `RestTimerService.java`, `RestAlert.java`); typing no longer
+writes the whole profile (#1089); Health Connect's file stays out of Google backups. No security
+fix and no runtime dependency bump. *Against:* what the fork would hide (What's new, Customize on
+Stats and Home, the Devices sign, Christmas and the Advent calendar, the Strava import's page),
+`typescript` as a dev dependency, nine conflicting files, S38 to rework onto the equipment
+multi-pick, and the dumbbell change that can open a routine on other bells. **The owner uses
+none of progression, rest-pause, pyramids or the dumbbell sets** (2026-12-03), so those fixes do
+not count. What is left for it: Android's rest crash and silent rest end (the fork's rest card
+and strap line sit on `RestAlert`), typing no longer writing the whole profile (#1089, the fork's
+issue), Health Connect's file out of Google backups (D27, D32 read from it), Save as routine
+keeping drop sets and per side (the fork's routine update builds on `session-routines.js`), and
+the Stats → Effort card reading only your ratings. **Decided 2026-12-03 (D151): 1.4.6 is not
+merged.** Releases are merged only for a real gain; a fix that matters can be cherry-picked on
+its own (the rest crash is the candidate, the owner's call). The fork is now one release behind;
+1.4.7 is weighed when tagged, with its routine format change in mind, and 1.4.8's equipment items
+against the fork's cable setups.
+
 **Checked 2026-11-30: v1.4.6 is about to be tagged.** `release-1.4.6` is at `97f0c9192`
 (2026-11-30), three commits past `c0c0414fe`, and the last of them is the pre-tag commit: iOS build
 83, Android versionCode 57, the API spec and Helm chart on 1.4.6, F-Droid changelogs, and the
