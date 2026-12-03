@@ -65,16 +65,20 @@ Agreed with the user on 2026-10-25: **a release is not merged just because it is
 likes how the app works now, so before any merge, weigh what the release actually gives the fork
 and bring the user a recommendation:
 
-- **For:** seams it removes (a feature the fork ported ahead, D27, D47, …, that upstream now
-  carries), fixes to logic the fork reuses, security fixes.
+- **For:** fixes to logic the fork reuses (`frontend/src/lib/`, `store/`, `api/`, the native
+  code in the APK), security fixes, and anything the user would want in the app.
 - **Against:** bloat (features, settings or screens the fork would only have to hide, new
   dependencies, a bigger bundle or APK) and trouble down the road (new seams, restructured files
   the fork wraps, behaviour the fork would have to undo).
 
-A release that removes several seams without much bloat is worth merging; one that mostly adds
-what the fork would hide is not, and can wait for a later one. Write the weighing down (the
-release, what it removes, what it adds, the recommendation) and let the user decide. Only then
-the decision round below.
+**Seams a release removes do not count for it** (the user, 2026-12-03). A seam that goes is
+cleanup at the merge, not a reason to merge. Name them in the weighing so the merge drops them,
+but weigh only what the app gains against what it costs.
+
+A release with fixes to logic the fork reuses, or security fixes, and not much bloat is worth
+merging; one that mostly adds what the fork would hide is not, and can wait for a later one.
+Write the weighing down (the release, what it fixes, what it adds, the recommendation) and let
+the user decide. Only then the decision round below.
 
 ## Decide what a release brings
 
