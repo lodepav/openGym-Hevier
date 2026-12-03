@@ -2,6 +2,25 @@
 
 Written by hevier/tools/release-notes.mjs at each release (D52).
 
+## 3.6.0 · 2026-12-03
+
+Based on openGym 1.4.5.
+
+### Before you update
+
+- The heart rate page can show what plays on the phone, with play, pause and skip. It is off until you switch on "Show music controls" in Settings > Integrations > Heart rate strap and give the app notification access.
+
+### New
+
+- a music card on the heart rate page, opt-in
+- upstream releases merged only for a real gain (D151), 1.4.6 weighed and not merged
+
+### Fixes and changes
+
+- dependency bumps for December's security fixes
+- cardio kept in seconds counts up with ▶, the heart rate page counts a hold down
+- docs caught up with release-1.4.6 dated v1.4.6, and last time's effort in FEATURES.md
+
 ## 3.5.3 · 2026-11-30
 
 Based on openGym 1.4.5.
