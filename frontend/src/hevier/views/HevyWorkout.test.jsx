@@ -506,6 +506,22 @@ describe('hevier: Log Workout screen (seam S3)', () => {
     expect(sets()[0].hvRun).toBeUndefined()
   })
 
+  it('a cardio exercise kept in seconds (a Hevy routine import) counts up with ▶, not the hold clock (D53)', () => {
+    vi.setSystemTime(Date.parse('2026-10-18T10:00:00'))
+    const run = EXDB.find(e => modeOfId(e.id) === 'cardio').id
+    render([{ id: run, target: { mode: 'time', sets: 1, sec: 1200 }, sets: [{ sec: 1200, done: false }] }])
+    const go = container.querySelector('.hv-go')
+    expect(go.getAttribute('aria-label')).toMatch(/^Start set/)
+    act(() => go.click())
+    expect(sets()[0].hvRun).toBe(Date.now())
+    expect(sets()[0].hvGoal).toBeUndefined()
+    expect(useUI.getState().sheets || []).toHaveLength(0)  // no big clock
+    vi.setSystemTime(Date.now() + 90_000)
+    act(() => container.querySelector('.hv-go.on').click())  // ■
+    expect(sets()[0]).toMatchObject({ sec: 90, done: false })
+    expect(sets()[0].hvRun).toBeUndefined()
+  })
+
   it('Finish stops a count-up timer still running, its time written in (D53)', () => {
     vi.setSystemTime(Date.parse('2026-10-18T10:00:00'))
     render([{ id: EX, target: { mode: 'time', sets: 1, sec: 30 }, sets: [{ w: 0, sec: 30, done: false, hvRun: Date.now() - 40_000 }] }])
