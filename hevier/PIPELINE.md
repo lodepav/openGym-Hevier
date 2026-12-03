@@ -40,8 +40,15 @@ writes the whole profile (#1089); Health Connect's file stays out of Google back
 fix and no runtime dependency bump. *Against:* what the fork would hide (What's new, Customize on
 Stats and Home, the Devices sign, Christmas and the Advent calendar, the Strava import's page),
 `typescript` as a dev dependency, nine conflicting files, S38 to rework onto the equipment
-multi-pick, and the dumbbell change that can open a routine on other bells. *Recommendation:*
-merge, for the progression and history fixes. S50 and S70 to S74 go at the merge as cleanup.
+multi-pick, and the dumbbell change that can open a routine on other bells. **The owner uses
+none of progression, rest-pause, pyramids or the dumbbell sets** (2026-12-03), so those fixes do
+not count. What is left for it: Android's rest crash and silent rest end (the fork's rest card
+and strap line sit on `RestAlert`), typing no longer writing the whole profile (#1089, the fork's
+issue), Health Connect's file out of Google backups (D27, D32 read from it), Save as routine
+keeping drop sets and per side (the fork's routine update builds on `session-routines.js`), and
+the Stats → Effort card reading only your ratings. *Recommendation:* a weak case either way.
+Merge if the rest-timer and typing fixes matter; waiting puts the same nine conflicts under
+1.4.7's merge, which brings the progression engine. S50 and S70 to S74 go at the merge as cleanup.
 
 **Checked 2026-11-30: v1.4.6 is about to be tagged.** `release-1.4.6` is at `97f0c9192`
 (2026-11-30), three commits past `c0c0414fe`, and the last of them is the pre-tag commit: iOS build
