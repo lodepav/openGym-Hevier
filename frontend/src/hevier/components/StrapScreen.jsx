@@ -11,14 +11,16 @@ import Icon from '../../components/Icon.jsx'
 import { liveStrap, onLive, workoutSamples } from '../lib/hr-strap-run.js'
 import { liveBpm } from '../lib/hr-strap.js'
 import { ZONES, maxHr, zoneOf, zoneFloors, zoneTimes, summary, MAX_OK, YEAR_OK } from '../lib/hr-zones.js'
-import { RUN, runningSec } from '../lib/set-timer.js'
+import { RUN, runningSec, goalLeft } from '../lib/set-timer.js'
 import { elapsedClock, durationWords } from '../lib/elapsed.js'
 
-/** The set whose count-up timer runs (D53): `{ name, sec }`, or null. */
+/** The set whose timer runs (D53): `{ name, sec, left }`, or null. A hold on the big clock (D89)
+ *  counts down there, so it counts down here too (`left` true), and ends with it. */
 function runningSet(A, now) {
   for (const e of A?.entries || []) for (const s of e.sets || []) if (s?.[RUN]) {
-    const ex = EXIDX[e.id]
-    return { name: ex ? exerciseNameFor(ex) : e.n || e.id, cls: ex ? exerciseNameClass(ex) : '', sec: runningSec(s, now) }
+    const ex = EXIDX[e.id], left = goalLeft(s, now)
+    return { name: ex ? exerciseNameFor(ex) : e.n || e.id, cls: ex ? exerciseNameClass(ex) : '',
+      sec: left != null ? Math.max(0, left) : runningSec(s, now), left: left != null }
   }
   return null
 }
@@ -93,7 +95,7 @@ function Screen({ close }) {
       <div className="hv-title">{run ? <span className={run.cls}>{run.name}</span> : A?.name || t('Heart rate')}</div>
       <button type="button" className="iconbtn" aria-label={t('Heart rate zones')} onClick={zonesSheet}><Icon name="gear" /></button>
     </div>
-    {run && <div className="hv-hrscreen-time"><b>{elapsedClock(run.sec)}</b><span>{t('Time')}</span></div>}
+    {run && <div className="hv-hrscreen-time"><b>{elapsedClock(run.sec)}</b><span>{run.left ? t('Time left') : t('Time')}</span></div>}
     <div className={'hv-hrscreen-bpm' + (run ? ' small' : '') + (z ? ' hv-z' + z : '')}>
       <b><Icon name="heart" />{bpm ?? '…'}</b>
       <span>{bpm ? (z ? t('Zone {0} · {1}', z, t(ZONES[z - 1].name)) : max ? t('Below zone 1') : t('Heart rate')) : live.state === 'connecting' ? t('Connecting…') : t('Waiting for the strap…')}</span>

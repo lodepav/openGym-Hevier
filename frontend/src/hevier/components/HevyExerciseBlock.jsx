@@ -14,7 +14,7 @@ import { memo, useEffect, useLayoutEffect, useMemo, useRef } from 'react'
 import { fitNumbers } from '../lib/fit-numbers.js'
 import { useStore } from '../../store/useStore.js'
 import { useUI } from '../../store/useUI.js'
-import { exOr, isAssisted } from '../../lib/exercises.js'
+import { exOr, isAssisted, isCardio } from '../../lib/exercises.js'
 import { t, exerciseNameFor, exerciseNameClass, useLang } from '../../lib/i18n.js'
 import { fmtNum, fmtPlate } from '../../lib/format.js'
 import { restTimerText, elapsedClock, elapsedSpaced } from '../lib/elapsed.js'
@@ -186,6 +186,9 @@ function HevyExerciseBlock({ entryIdx, live }) {
   const playOn = (timed || cardio) && canPlay
   const playAt = s => playOn || (canPlay && isHoldRow(s))
   const goOn = playOn || (canPlay && entry.sets.some(isHoldRow))
+  // D89's ⏱ countdown is a hold's. A cardio exercise kept in seconds (a Hevy routine's time-only
+  // cardio comes in as mode 'time') counts up with ▶ as cardio does (D53).
+  const ringAt = s => modeAt(s) === 'time' && (isHoldRow(s) || !isCardio(entry.id))
   // D127: the effort gets a narrow track of its own (hevier.css .hv-eff-grid), so PREVIOUS keeps its room.
   const grid = { '--nc': cols.length }
   // The timer's ▶ / ■ gets a narrow track of its own (hevier.css), so PREVIOUS keeps its room.
@@ -540,9 +543,9 @@ function HevyExerciseBlock({ entryIdx, live }) {
       {colsOf(s).map(c => <span key={c.f} className="hv-cell">{field(s, i, c, side)}</span>)}
       {effOn && (effAt(s) ? effortCell(s, i, side, effTick) : <span />)}
       {goOn && !playAt(s) && <span />}
-      {playAt(s) && modeAt(s) === 'time' && <button type="button" className={'iconbtn hv-go' + (s[RUN] && !s.done ? ' on' : '')} disabled={s.done}
+      {playAt(s) && ringAt(s) && <button type="button" className={'iconbtn hv-go' + (s[RUN] && !s.done ? ' on' : '')} disabled={s.done}
         aria-label={t('Timed hold') + ', ' + t('Set {0}', workNumber(i))} onClick={() => holdClock(s, i)}><Icon name="timer" /></button>}
-      {playAt(s) && modeAt(s) !== 'time' && (s[RUN] && !s.done
+      {playAt(s) && !ringAt(s) && (s[RUN] && !s.done
         ? <button type="button" className="iconbtn hv-go on" aria-label={t('Stop') + ', ' + t('Set {0}', workNumber(i))} onClick={() => stopTimer(i)}><HvIcon name="stop" /></button>
         : <button type="button" className="iconbtn hv-go" aria-label={t('Start set') + ', ' + t('Set {0}', workNumber(i))} disabled={s.done}
           onClick={() => startTimer(i)}><Icon name="play" /></button>)}
