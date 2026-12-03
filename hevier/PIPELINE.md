@@ -46,9 +46,11 @@ not count. What is left for it: Android's rest crash and silent rest end (the fo
 and strap line sit on `RestAlert`), typing no longer writing the whole profile (#1089, the fork's
 issue), Health Connect's file out of Google backups (D27, D32 read from it), Save as routine
 keeping drop sets and per side (the fork's routine update builds on `session-routines.js`), and
-the Stats → Effort card reading only your ratings. *Recommendation:* a weak case either way.
-Merge if the rest-timer and typing fixes matter; waiting puts the same nine conflicts under
-1.4.7's merge, which brings the progression engine. S50 and S70 to S74 go at the merge as cleanup.
+the Stats → Effort card reading only your ratings. **Decided 2026-12-03 (D151): 1.4.6 is not
+merged.** Releases are merged only for a real gain; a fix that matters can be cherry-picked on
+its own (the rest crash is the candidate, the owner's call). The fork is now one release behind;
+1.4.7 is weighed when tagged, with its routine format change in mind, and 1.4.8's equipment items
+against the fork's cable setups.
 
 **Checked 2026-11-30: v1.4.6 is about to be tagged.** `release-1.4.6` is at `97f0c9192`
 (2026-11-30), three commits past `c0c0414fe`, and the last of them is the pre-tag commit: iOS build

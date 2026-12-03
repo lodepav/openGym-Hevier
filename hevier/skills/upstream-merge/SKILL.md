@@ -12,9 +12,9 @@ Below is the procedure as a checklist. Stop and ask at any "stop" point in CONFL
    `git checkout main && git merge --ff-only upstream/main` (if that fails: stop, ask).
 2. **Target.** Newest tag: `git tag --list 'v*' --sort=-v:refname | head -3`. Tell the user
    the target and how many commits it brings (`git log --oneline hevier/main..$TARGET | wc -l`).
-   **Whether to merge at all** (CONFLICTS.md): weigh its fixes to logic the fork reuses and its
-   security fixes against the bloat and trouble it adds (seams it removes do not count for it),
-   recommend, and let the user decide. No merge without a yes.
+   **Whether to merge at all** (CONFLICTS.md): weigh the gain the owner would see (D151: fixes
+   in parts they use, security fixes; seams removed do not count) and how far behind the fork is
+   against the bloat and trouble it adds, recommend, and let the user decide. No merge without a yes.
 3. **Read first.** The CHANGELOG between the versions, and `git diff --stat
    hevier/main...$TARGET` for the seam files (`git grep -l '\[hevier\]'`).
    **Decide with the user.** List the release's new features and behaviour changes, sort out
