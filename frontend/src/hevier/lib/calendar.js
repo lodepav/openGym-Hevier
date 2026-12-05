@@ -2,9 +2,10 @@
 // the "week streak · rest days" line. A day's mark follows upstream's Calendar (sheets.jsx): a
 // trained day, else a day note, else a rescheduled or a planned session. A planned day from today on
 // has a dot in its routine's colour (D68).
-import { workoutDay, effectiveRoutineIds } from '../../lib/history.js'
-import { weekDayOffset } from '../../lib/format.js'
+import { workoutDay } from '../../lib/history.js'
+import { weekDayOffset, todayISO } from '../../lib/format.js'
 import { pinOn } from './plan-pins.js'
+import { shownRoutineIds } from './next-planned.js'
 import { dayNoteOf } from '../../lib/day-notes.js'
 import { isCardio } from '../../lib/exercises.js'
 
@@ -50,7 +51,7 @@ export function restDays(workouts, today) {
 export function dayMark(S, iso, byDay) {
   if (byDay[iso]) return 'done'
   if (dayNoteOf(S, iso)) return 'noted'
-  const planned = effectiveRoutineIds(S, iso).length > 0
+  const planned = shownRoutineIds(S, iso, todayISO()).length > 0
   const ovr = S.dayPlan?.[iso] !== undefined && pinOn(S, iso, S.dayPlan[iso]) !== 'done'
   return ovr && planned ? 'ovr' : planned ? 'plan' : ''
 }
@@ -83,7 +84,7 @@ export function planKind(S, iso, byDay, today) {
 export const planTitle = (S, iso, byDay, today) => plannedOn(S, iso, byDay, today)[0]?.name || ''
 
 const plannedOn = (S, iso, byDay, today) => (iso < today || byDay?.[iso] ? []
-  : effectiveRoutineIds(S, iso, today).map(id => S.routines.find(r => r.id === id)).filter(Boolean))
+  : shownRoutineIds(S, iso, today).map(id => S.routines.find(r => r.id === id)).filter(Boolean))
 
 /** The title a trained day shows, as newer Hevy versions do: its first workout's. */
 export function dayTitle(ws) {

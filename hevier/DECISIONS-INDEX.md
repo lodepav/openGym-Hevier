@@ -156,3 +156,4 @@ there before changing anything a line touches. After adding or rewording a decis
 - **D149** The tenth critique's and audit's visible changes.
 - **D150** The owner's corrections to D148 and D149.
 - **D151** An upstream release is merged only for a real gain; single fixes come over between merges, and every release is still read.
+- **D153** The next workout is the next day the Calendar plans; the rotation fills in only when nothing is planned.

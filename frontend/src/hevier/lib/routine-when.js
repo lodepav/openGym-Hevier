@@ -1,11 +1,10 @@
 // The routines list's date line (hevier/DECISIONS.md D130): a routine's next planned day, read from
-// the same days as next-planned.js (D124), else when it was last done.
-import { effectiveRoutineIds } from '../../lib/history.js'
+// the same days as next-planned.js (D124) and the Calendar (D153), else when it was last done.
 import { workoutsOn } from '../../lib/backfill.js'
 import { isoOf } from '../../lib/format.js'
 import { fmtDate } from './dates.js'
 import { t } from '../../lib/i18n.js'
-import { nextPlanned } from './next-planned.js'
+import { nextPlanned, shownRoutineIds } from './next-planned.js'
 
 const AHEAD = 28  // next-planned.js's horizon
 const idsOf = w => (Array.isArray(w?.routineIds) ? w.routineIds : w?.routineId ? [w.routineId] : [])
@@ -22,7 +21,7 @@ export function routineWhen(S, today) {
     d.setDate(d.getDate() + i)
     const iso = isoOf(d)
     if (workoutsOn(S, iso).length) continue
-    for (const id of effectiveRoutineIds(S, iso, today)) if (!planned.has(id)) planned.set(id, iso)
+    for (const id of shownRoutineIds(S, iso, today)) if (!planned.has(id)) planned.set(id, iso)
   }
   const last = new Map()
   for (const w of S.workouts || []) {
