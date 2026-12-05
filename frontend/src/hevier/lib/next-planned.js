@@ -17,7 +17,7 @@ function floatingOn(S, iso, today) {
 }
 
 /** What the Calendar has planned on `iso` as of `today`: a day picked for a routine or the weekday's own
- *  routines, without the rotation's session floating there (D152). */
+ *  routines, without the rotation's session floating there (D153). */
 function plannedOn(S, iso, today) {
   const floating = floatingOn(S, iso, today)
   return effectiveRoutineIds(S, iso, today).filter(id => id !== floating)
@@ -36,7 +36,7 @@ function openDays(S, today) {
 }
 
 /** The next session, `{ iso, ids }` or null: the first day from `today` on, with nothing logged, that the
- *  Calendar has a plan for, without the rotation's session (D152); with none planned in four weeks, the
+ *  Calendar has a plan for, without the rotation's session (D153); with none planned in four weeks, the
  *  first day the rotation gives one. */
 export function nextPlanned(S, today) {
   const days = openDays(S, today)
@@ -51,7 +51,7 @@ export function nextPlanned(S, today) {
   return null
 }
 
-/** A day's routine ids as the Calendar and the week strip show them (D152): effectiveRoutineIds', less
+/** A day's routine ids as the Calendar and the week strip show them (D153): effectiveRoutineIds', less
  *  the rotation's floating session while any day within the horizon has a plan. */
 export function shownRoutineIds(S, iso, today) {
   const ids = effectiveRoutineIds(S, iso, today)

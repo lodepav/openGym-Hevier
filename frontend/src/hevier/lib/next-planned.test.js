@@ -30,11 +30,11 @@ describe("Home's rotation line names the Calendar's next day (S66, D124)", () =>
     expect(status(S())).toBe('Next: TBJP UA · ' + fmtDate('2026-11-17', true))
   })
 
-  it('a session floating on today says today when nothing is planned (D152)', () => {
+  it('a session floating on today says today when nothing is planned (D153)', () => {
     expect(status(S({ dayPlan: {} }))).toBe('Next: TBJP UB, today')
   })
 
-  it('a planned day wins over the rotation floating on a free day before it (D152)', () => {
+  it('a planned day wins over the rotation floating on a free day before it (D153)', () => {
     const { '2026-11-24': _, ...rest } = plan
     expect(status(S({ dayPlan: rest }))).toBe('Next: TBJP UA · ' + fmtDate('2026-11-17', true))
     // The owner's case: today trained, Torso A unplanned, the rest planned from Tuesday on.
@@ -43,7 +43,7 @@ describe("Home's rotation line names the Calendar's next day (S66, D124)", () =>
     expect(nextPlanned(S({ dayPlan: later, workouts: trained }), TODAY)).toEqual({ iso: '2026-11-19', ids: ['lb'] })
   })
 
-  it('a weekday plan counts as planned, a rest override does not (D152)', () => {
+  it('a weekday plan counts as planned, a rest override does not (D153)', () => {
     const s = S({ dayPlan: { [TODAY]: 'rest' }, week: { 4: ['core'] }, routines: [...routines, { id: 'core', name: 'Core' }] })
     // Thursday's own routine alone: the rotation's session shows only with nothing planned.
     expect(nextPlanned(s, TODAY)).toEqual({ iso: '2026-11-19', ids: ['core'] })
@@ -83,7 +83,7 @@ describe("Home's rotation line names the Calendar's next day (S66, D124)", () =>
     expect(status(s)).toBe(null)
   })
 
-  it('the Calendar shows the rotation floating on today only with nothing planned (D152)', () => {
+  it('the Calendar shows the rotation floating on today only with nothing planned (D153)', () => {
     const { '2026-11-24': _, ...rest } = plan
     expect(shownRoutineIds(S({ dayPlan: rest }), TODAY, TODAY)).toEqual([])
     expect(shownRoutineIds(S({ dayPlan: {} }), TODAY, TODAY)).toEqual(['ub'])
