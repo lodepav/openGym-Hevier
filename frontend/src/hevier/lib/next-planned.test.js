@@ -4,6 +4,7 @@ import { pinOn } from './plan-pins.js'
 import { hooks } from '../hooks.js'
 import { queueView } from '../../lib/queue.js'
 import { fmtDate } from '../../lib/format.js'
+import { routineWhen } from './routine-when.js'
 
 // The user's case (synthetic): a six-session pass begun Mon 2 Nov, Upper A and Lower A done
 // Sat 14 and Sun 15 Nov, today Mon 16 Nov, the rest planned day by day from Tue 17.
@@ -88,5 +89,12 @@ describe("Home's rotation line names the Calendar's next day (S66, D124)", () =>
     expect(shownRoutineIds(S({ dayPlan: rest }), TODAY, TODAY)).toEqual([])
     expect(shownRoutineIds(S({ dayPlan: {} }), TODAY, TODAY)).toEqual(['ub'])
     expect(shownRoutineIds(S({ dayPlan: rest }), '2026-11-17', TODAY)).toEqual(['ua'])
+  })
+
+  it("the routines list reads the days as the Calendar shows them (D153)", () => {
+    const { '2026-11-24': _, ...rest } = plan
+    // Lower C floats on today but is planned nowhere: the list gives it no day, as the Calendar shows none.
+    expect(routineWhen(S({ dayPlan: rest }), TODAY).text.get('lc')).toBe(undefined)
+    expect(routineWhen(S({ dayPlan: {} }), TODAY).text.get('ub')).toBe('Today')
   })
 })
