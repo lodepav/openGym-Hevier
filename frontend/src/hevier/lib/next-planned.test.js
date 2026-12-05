@@ -30,9 +30,23 @@ describe("Home's rotation line names the Calendar's next day (S66, D124)", () =>
     expect(status(S())).toBe('Next: TBJP UA · ' + fmtDate('2026-11-17', true))
   })
 
-  it('a session floating on today says today', () => {
+  it('a session floating on today says today when nothing is planned (D152)', () => {
+    expect(status(S({ dayPlan: {} }))).toBe('Next: TBJP UB, today')
+  })
+
+  it('a planned day wins over the rotation floating on a free day before it (D152)', () => {
     const { '2026-11-24': _, ...rest } = plan
-    expect(status(S({ dayPlan: rest }))).toBe('Next: TBJP LC, today')
+    expect(status(S({ dayPlan: rest }))).toBe('Next: TBJP UA · ' + fmtDate('2026-11-17', true))
+    // The owner's case: today trained, Torso A unplanned, the rest planned from Tuesday on.
+    const trained = [w('ua', '2026-11-14'), w('la', '2026-11-15'), w('ub', TODAY)]
+    const later = { '2026-11-19': 'lb', '2026-11-20': 'uc' }
+    expect(nextPlanned(S({ dayPlan: later, workouts: trained }), TODAY)).toEqual({ iso: '2026-11-19', ids: ['lb'] })
+  })
+
+  it('a weekday plan counts as planned, a rest override does not (D152)', () => {
+    const s = S({ dayPlan: { [TODAY]: 'rest' }, week: { 4: ['core'] }, routines: [...routines, { id: 'core', name: 'Core' }] })
+    // Thursday's own routine, with the rotation's session riding along as on any day it floats.
+    expect(nextPlanned(s, TODAY)).toEqual({ iso: '2026-11-19', ids: ['ub', 'core'] })
   })
 
   it('a rest override today goes on to the next planned day', () => {
