@@ -2,6 +2,14 @@
 
 Written by hevier/tools/release-notes.mjs at each release (D52).
 
+## 3.7.0 · 2026-12-05
+
+Based on openGym 1.4.5.
+
+### New
+
+- the next workout is the next day planned in the Calendar, the rotation only with nothing planned
+
 ## 3.6.0 · 2026-12-03
 
 Based on openGym 1.4.5.
