@@ -95,3 +95,11 @@ vulnerabilities:
     purls: ["pkg:npm/tar@7.5.24"]
     statement: HIGH, fixed only in tar 8; dev tooling only (@capacitor/cli in frontend/, node-gyp and pacote in watch-zepp/), which unpacks its own templates, Node headers and npm packages, never an archive from a user, and is never shipped in the APK; for Capacitor and npm to move to tar 8
     expired_at: 2027-01-18
+  - id: CVE-2026-140118
+    purls: ["pkg:npm/tar@7.5.24"]
+    statement: HIGH, fixed only in tar 8; dev tooling only (@capacitor/cli in frontend/, node-gyp and pacote in watch-zepp/), which unpacks its own templates, Node headers and npm packages, never an archive from a user, and is never shipped in the APK; for Capacitor and npm to move to tar 8
+    expired_at: 2027-01-18
+  - id: CVE-2026-140119
+    purls: ["pkg:npm/tar@7.5.24"]
+    statement: HIGH, fixed only in tar 8; dev tooling only (@capacitor/cli in frontend/, node-gyp and pacote in watch-zepp/), which unpacks its own templates, Node headers and npm packages, never an archive from a user, and is never shipped in the APK; for Capacitor and npm to move to tar 8
+    expired_at: 2027-01-18
