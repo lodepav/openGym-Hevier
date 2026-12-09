@@ -181,7 +181,7 @@ function CalendarPage() {
   // Right under the last month, above Show next month (the seventh critique, 2026-11-22).
   const months = view === 'month' ? monthsBack(from.y, from.mo + ahead, count + ahead) : []
   // Note only when the months drawn hold a note's dot; the year's small months draw none (the tenth critique, 2026-11-22).
-  // shortcut: no Changed (orange) entry: no rule paints the rescheduled dot orange (hevier.css .hv-cal-d.ovr), add one with it.
+  // No Changed entry: a moved day's dot is the colour of the routine it now trains (D68); the owner kept it so, 2026-12-09.
   const noted = notesIn(st, months, byDay, today)
   const key = <div className="hv-cal-key">
     <span><i className="k-strength" />{t('Strength')}</span>

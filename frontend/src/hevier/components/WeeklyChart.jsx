@@ -4,7 +4,7 @@
 // On Statistics it follows the page's phase filter (D142); untapped its headline is a plain title, as
 // this week's figure is the Training time tile's, headed as the page's cards are (hv-scard-h).
 import { useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { useStore } from '../../store/useStore.js'
+import { useSlicedS } from '../lib/sliced-s-run.js'
 import { useUI } from '../../store/useUI.js'
 import { t, tn } from '../../lib/i18n.js'
 import { fmtNum, todayISO, weekStartOf } from '../../lib/format.js'
@@ -47,8 +47,12 @@ function weekSheet(S, week) {
   </>)
 }
 
+// Drawn again only when one of these changes, not on every store write.
+const READS = ['workouts', 'routines', 'bodyweight', 'volumeBodyweight', 'volumeWarmups', 'modules', 'hvModuleParts', 'unit',
+  'weekStart', 'hvVolume', 'hvMuscleSets', 'hvMainMuscle', 'customEx']
+
 export default function WeeklyChart() {
-  const raw = useStore(s => s.S)
+  const raw = useSlicedS(READS)
   const S = usePhasedS(raw)
   const phase = useStatsPhase(s => s.phase)
   const [pick, setKind] = useState('duration')

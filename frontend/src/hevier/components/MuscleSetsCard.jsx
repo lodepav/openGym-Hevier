@@ -1,7 +1,7 @@
 // Statistics' Sets per muscle card (hevier/DECISIONS.md D142, once the /muscle-sets page): the set
 // count per muscle group this week, month or year against the one before; no target ranges (D139).
 import { useLayoutEffect, useMemo, useState } from 'react'
-import { useStore } from '../../store/useStore.js'
+import { useSlicedS } from '../lib/sliced-s-run.js'
 import { t } from '../../lib/i18n.js'
 import { tnf } from '../../lib/i18n-core.js'
 import { fmtNum, weekStartOf } from '../../lib/format.js'
@@ -32,6 +32,9 @@ export function useNamesAbove() {
 
 /** `S` is the page's: counted (D57) and phased (D93). Each new `weekAt` (the Sets per muscle tile's
  *  taps) puts the card on Week, the tile's period; it opens on openPeriod's (D144). */
+// Drawn again only when one of these changes, not on every store write.
+const READS = ['workouts', 'routines', 'modules', 'hvModuleParts', 'hvMainMuscle', 'customEx', 'weekStart', 'hvMuscleSets']
+
 export default function MuscleSetsCard({ S, today, weekAt = 0 }) {
   const ws = weekStartOf(S), mode = muscleMode(S)
   const [kind, setKind] = useState(() => openPeriod(S.workouts, { today, weekStart: ws, mode }))
@@ -40,7 +43,7 @@ export default function MuscleSetsCard({ S, today, weekAt = 0 }) {
   // Said after a chip is tapped, not on opening (the ninth critique, 2026-11-22).
   const [tapped, setTapped] = useState(false)
   // The page's S is a new copy on each write: key on what it is made from and reads (the fifth audit, 2026-11-21).
-  const raw = useStore(s => s.S)
+  const raw = useSlicedS(READS)
   const phase = useStatsPhase(s => s.phase)
   const { rows } = useMemo(() => muscleSetCounts(S.workouts, kind, { today, weekStart: ws, mode }),
     [raw.workouts, raw.routines, raw.modules, raw.hvModuleParts, raw.hvMainMuscle, raw.customEx, phase, kind, today, ws, mode]) // eslint-disable-line react-hooks/exhaustive-deps
