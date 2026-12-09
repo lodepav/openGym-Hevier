@@ -26,8 +26,8 @@ D107 (Pause, the next exercise after the rest, the trophy switches) is built (20
 The fork's PRs and issues that 1.4.5 released (#807, #813, #815, #902, #905, #906, #931, #900,
 #903) were closed 2026-11-14; #901 is still open.
 
-**v1.4.6 is tagged** (2026-11-30, at `97f0c9192`, the commit checked below; `upstream/main` is
-there too). **Weighed 2026-12-03** (CONFLICTS.md, "Whether to merge at all"; seams no longer
+**v1.4.6 is tagged and not merged** (tagged 2026-11-30 at `97f0c9192`, the commit checked below;
+`upstream/main` is there too). **Weighed 2026-12-03** (CONFLICTS.md, "Whether to merge at all"; seams no longer
 count). *For:* fixes in logic the fork reuses unedited: progression no longer restarts on a set
 added or dropped under double or steady progression (#1530, `progression.js`); rest-pause's first
 set is a work set, counted in volume and records (#1252, `history.js`, `workout-model.js`); one
@@ -49,8 +49,32 @@ keeping drop sets and per side (the fork's routine update builds on `session-rou
 the Stats → Effort card reading only your ratings. **Decided 2026-12-03 (D151): 1.4.6 is not
 merged.** Releases are merged only for a real gain; a fix that matters can be cherry-picked on
 its own (the rest crash is the candidate, the owner's call). The fork is now one release behind;
-1.4.7 is weighed when tagged, with its routine format change in mind, and 1.4.8's equipment items
-against the fork's cable setups.
+1.4.7 is weighed when tagged, with its routine format change in mind (read ahead in "What
+release-1.4.7 brings"), and 1.4.8's equipment items against the fork's cable setups. None of
+1.4.6 has been cherry-picked yet (2026-12-09).
+
+**Checked 2026-12-09: `release-1.4.7` is close to a tag.** It is at `6d00b6e25` (2026-12-08),
+whose CHANGELOG already has a `## v1.4.7 (YYYY-MM-DD)` section with the date still open, and the
+version strings say 1.4.7. It is 399 commits past v1.4.6 (300 without the merges; 1,097 files,
+about 137,000 lines added) and 793 past `hevier/main`, which is still on v1.4.5. `upstream/main`
+is still at v1.4.6. By area the commits touch `frontend/src/lib` (159), other source such as types
+and tests (105), the screens (92), locales (48), the catalogue (39), `api` (27), `mcp` (26), iOS
+(25) and Wear OS (18). **No npm dependency changed since v1.4.6**, only the version strings in
+`frontend` and `api`. A merge still brings 1.4.6's `typescript` 7.0.2 devDependency (with its 20
+`@typescript/typescript-<platform>` binaries) and 1.4.6's rewritten `watch-zepp` lockfile, which
+D26's supply-chain gate has to allow. The Android versionCode moves to 20000 + n (20059, #1687);
+the fork sets its own in `hevier.gradle` (S7), so that does not reach the APK. A trial merge into
+`hevier/main` (`7453089c4`) conflicts in twelve files: the nine of 1.4.6 plus `lib/import-hevy.js`
+(S19), `lib/session-start.js` (S40) and `views/StructuralBalance.jsx` (S34). `lib/history.js` is a
+modify/delete now: 1.4.7 splits it into `lib/history.ts` and twelve modules under `lib/history/`,
+so S48 and S63 have to move. The milestones (GitHub access worked this time): v1.4.6 "Wear OS &
+Health Connect" is still open, due 2026-12-13 (3 open, 17 closed); v1.4.7 "Progression engine &
+circuits" due 2026-12-27 (13 open, 12 closed); v1.4.8 "Search, catalogue & equipment" due
+2027-01-10 (7 open, 8 closed); a new v1.4.9 "Accounts" due 2027-01-24 (4 closed). v1.4.5's
+milestone is still open too. The twelve PRs and issues of the fork that 1.4.6 built (#1510 to
+#1514, #1508, #1374, #1213, #1211, #1097, #1082, #1079) were closed on 2026-12-02, without a
+GitHub merge. 17 PRs and 9 issues of the fork are still open, every PR on `release-1.4.6` and none
+with a milestone. What 1.4.7 brings is in "What release-1.4.7 brings".
 
 **Checked 2026-11-30: v1.4.6 is about to be tagged.** `release-1.4.6` is at `97f0c9192`
 (2026-11-30), three commits past `c0c0414fe`, and the last of them is the pre-tag commit: iOS build
@@ -62,9 +86,10 @@ nothing for the fork (Christmas stays out, D109). No dependency change since 202
 trial merge into `hevier/main` (`aa5de2dc5`, Go Hevier 3.5.3) conflicts in the same nine files as
 on 2026-11-27, and the rows in "Since 2026-11-23" still hold. The milestones and the fork's PRs
 were not rechecked (this session had no GitHub API access to upstream): run
-`node hevier/tools/upstream-status.mjs` before the merge. **Next:** once `v1.4.6` is tagged, merge
-it on `sync/v1.4.6` (CONFLICTS.md), drop S70 to S74 and S50 by taking upstream's side, and run
-`routine-check.sh` and `journey-check.sh`.
+`node hevier/tools/upstream-status.mjs` before the merge. The merge planned here did not happen:
+D151 (2026-12-03) decided not to merge 1.4.6 (see "v1.4.6 is tagged and not merged" above). When a
+later merge brings it, S70 to S74 and S50 go by taking upstream's side, then `routine-check.sh` and
+`journey-check.sh` run.
 
 **Checked 2026-11-27: still no v1.4.6 tag, ten test builds out.** `release-1.4.6` is at
 `c0c0414fe` (2026-11-26, iOS build 82, Android versionCode 56, the tenth test build), 164 commits
@@ -150,6 +175,84 @@ git fetch upstream
 git branch -r | grep release-                        # new release branches?
 git show upstream/release-X.Y.Z:CHANGELOG.md | awk '/^## v1.4.1/{exit} {print}'   # since our base
 ```
+
+## What release-1.4.7 brings (2026-12-09, `6d00b6e25`, not tagged yet)
+
+Read from its CHANGELOG (`## v1.4.7 (YYYY-MM-DD)`), `git log v1.4.6..upstream/release-1.4.7` and
+a trial merge into `hevier/main` in a throwaway worktree (`git merge --no-commit`, then aborted).
+A merge would bring 1.4.6 as well, so the rows of "What release-1.4.6 brings" below still count.
+
+**The routine format change.** Nothing is renamed or removed; everything new is optional:
+- A routine exercise can carry a training max and its rule (`tm`, `tmU`, `tmInc`, `accPct`,
+  `intSets`, `intReps`, `intPct`, `intWins`), a % back-off (`backoffPct`, `backoffReps`) and sets
+  to failure (`failureSets`: `'all'` or set numbers, beside the old `lastToFailure`).
+- A routine can have a `note` for the whole routine, up to 1,000 characters.
+- A future date can hold several routines: `S.dayPlan[iso]` stays one id (the first pick) and the
+  new `S.dayPlanIds[iso]` holds the whole pick. It counts only while its first id equals
+  `dayPlan[iso]`, so an older app that rewrites `dayPlan` makes the list stale, and it is dropped
+  on the next write. It syncs per date (`sync-merge.ts`, `api/sync-stamps.js`).
+- Plates, dumbbells, stacks and bars carry when and at which gym they were edited (#1723), and
+  `S.bandEx` merges per exercise like the other settings.
+- Upstream's routine editor now keeps the slot fields its sheet does not know (`lib/slot-edit.ts`,
+  `mergeSlotEdit`), so an older phone no longer drops a newer one's fields.
+
+**What it means for how the fork's routines open.** The owner uses no progression (D61, D69), so
+no training max or failure plan is ever written on their routines, and a slot without the new
+fields builds the rows it did (upstream tests this for the failure plan against the 1.4.6 rule).
+D82, D28's brands and D43's cables are kept in the fork's own fields (`hvMachines`, `hvCables`,
+`hvBrand`, `hvCable`), and D46 in `hvGymSwaps`, which 1.4.7 does not touch. D45's backups are
+upstream's `subs` and `subCfg`; 1.4.7 only stops a backup without its own plan from taking the
+slot's note (`993dd00ec`). Three places do meet
+it: (1) the fork's routine editor (`RoutineEditHevy.jsx`, `openSettings`) rebuilds a slot from the
+sheet's config and keeps only `hvHolds` (D146), the way upstream's editor did before
+`mergeSlotEdit`, so a training max or failure plan set elsewhere (another device, the MCP) would be
+lost on the fork's first edit; it should take `mergeSlotEdit` at the merge. (2) S63 sits in
+`effectiveRoutineIds`, which 1.4.7 rewrites for `dayPlanIds` and moves to `lib/history/day-plan.ts`;
+D124's pins and D153's next workout read it. (3) `lib/history.js` becomes `history.ts` plus twelve
+modules, and 24 more `lib` files become `.ts`. The fork imports 20 of these 25 as `.js` (about
+370 import lines); Vite 8 still resolves a `.js` import to the `.ts` file, so they should keep
+working, but S48 and S63 have to be put back in the new files by hand. `routine-check.sh` and
+`journey-check.sh` after the merge are the check.
+
+| Upstream | Fork impact |
+|---|---|
+| **Training max, top sets and sets to failure** (5/3/1, accumulation / intensification, % back-off, a failure picker per set, a 1RM range beside the estimate; ported from #823 to #825) | Progression the owner does not use (2026-12-03). The new settings sit in upstream's Exercise settings sheet, which the fork opens: hide them (D61's progression-off fork), or leave them. The 1RM range shows on upstream's charts and Tools; the fork's Lifts (D140) and exercise page (D131) draw their own. |
+| **Update the routine after a workout** (#1705): the finish summary lists what differed and offers to keep it | **Meets D35** (the fork's Update routine?) and the fork's open #1376, which offers the same. It lives on upstream's finish summary, which the fork replaces (D132), so it does not show. Decide: keep D35, or move it onto upstream's helper. Close or reword #1376 either way. |
+| **Several routines on one date** (Day sheet multi-pick, `S.dayPlanIds`) | **Meets D68, D124, D153** and S63 (above). The fork's Calendar opens upstream's `dayOverrideSheet`, so the multi-pick comes in by itself. D153's next workout (`next-planned.js`) reads `effectiveRoutineIds` and gets the whole pick; `hevier/lib/calendar.js` and the month widget also look at `dayPlan` directly, and the widget re-draws only on a `dayPlan` change, not `dayPlanIds`. Decide: take it and check those two, or keep one routine a day. |
+| **Share: an "All sets" picture** (#1698) | Upstream's share sheet; the fork has its own cards (D87). Hide, or add as a fifth card. |
+| **Stats: key lifts pinned, Customize moves whole sections** | Upstream's Stats is the fork's All statistics (S61 conflicts again); the fork's Statistics (D142) and Lifts (D140) have their own order. Nothing to take. |
+| **Routine notes** (#1742): a note for the whole routine, shown at the top of the workout | New field (above). The fork's routine page (D113) and workout (D127) don't show it; D31's Hevy routine notes could go there. A decision: show it, or leave it out. |
+| **Supersets: a short rest between exercises** (#1656), off by default | Upstream's superset settings; the fork's rest (D70) runs after every set. Leave out unless asked. |
+| **More new things**: Log a past workout from any past day, a measurements card on Home, Duplicate / Make a custom copy of an exercise, 27 band colours, the start picker logging an activity, Start asking what to train once today is logged, weigh-ins saying where they came from, Swap keeping the slot's sets and rest, the Weight stepper walking owned dumbbells or the stack, widget and shortcut starts respecting Preview, progress photo camera, Coach yoga and pilates | Mostly screens the fork replaces (Home: D134; Start and the workout: D126, D127; Calendar: D68) or hides (D109). Worth a look: **Duplicate an exercise** (the Library stays upstream's, D136), the **weigh-in source** (meets D32's Health Connect-only weigh-ins), **Swap keeping the slot's sets** (in `sheets.jsx`'s swap; check whether D129's swap goes through it) and the **Weight stepper on owned weights** (meets D28's gyms; D4 has no steppers in the set row, this one is in Exercise settings). |
+| **Fixes: data and sync**: rejoining an account keeps unsynced deletions (#1784); a gym switch no longer puts a stale equipment list over another device's edit (#1723, #1797); band and body-weight stamps (#1813); newer data kept at start-up, a restore remembers its units, timers stop on an account switch (#1807); a forgotten workout's end never before its start (#1786); routine edits keep unknown fields | Logic the fork reuses unedited. **Gains for the owner:** the gym equipment stamps (D28, gyms in use) and the start-up and restore fixes. The rest only matters with more than one device or account. |
+| **Fixes: workout and plan**: removing the last open set moves on (#1676); a swapped-out exercise is not offered as missed (#1675); a session of only leftovers keeps the rotation moving (#1648); a superset member ticked again no longer starts the round's rest (#1623); the effort picker's Done is there from the start (#1841); a one-side timed hold is half a muscle set (#1836); an exercise with zero sets no longer crashes Focus (#1788); Choose measurements (#1830); seven stretches start as holds (#1537) | **Gains for the owner:** the effort picker (the fork opens upstream's `EffortPicker`, D6, S73), the rotation fix (TBJP rotation, D124, D153) and Choose measurements (D136). The pyramid, dumbbell and %1RM fixes do not count (not used). The one-side hold counts in upstream's sets per muscle; the fork's D42 counts its own way. |
+| **Fixes: Android**: the rest end uses the saved sound and tone (#1709, `c04ab3b29`); the pre-reminder loop (#1796); **Health Connect switches survive an app update** (#1694, `00b1ec7e6`: a half-written settings file read as off); a timed hold started by hand books its end with the phone (#1824, `88768a218`) | **The clearest gains.** D27 and D32 read Health Connect, and every Go Hevier update is an in-place APK update. The rest sound is the fork's rest card (`RestAlert`, S51). Holds are D53, D55, D89. **Cherry-pick candidates:** `c04ab3b29` and `88768a218` apply to `hevier/main` on their own (`git apply --check`); `00b1ec7e6` needs 1.4.6's `a087aaf33` (Health Connect's file out of backups) first, two commits together. |
+| **Fixes: import**: Hevy timed holds come in as holds, Hevy body measurements, imperial distance; a lift repeated later stays its own entry (#1689); an unknown exercise comes in without a body part (#1618) | **Meets D29, D31** (the fork's Hevy import step) and conflicts with S19 in `import-hevy.js` (an import line only). Holds and measurements overlap what D31 and D55 already do; check that the fork's step and upstream's do not both act. |
+| **MCP**: `ignored_fields`, `get_workout` notes and heart rate, routine folders, warm-ups and notes, `create_exercise`, `log_bodyweight` | Not in the APK. Nothing to do. |
+| **Watch APK versionCode** (#1687), Apple Watch, Wear OS, Garmin and Zepp fixes | The fork's APK has its own versionCode (S7) and no Wear OS link (D100). Garmin is in the APK (D106): its two fixes come along. |
+| **Self-hosting**: `REAL_IP_FROM` in nginx, `BASE_PATH` in links, `/coach-auth` ownership, trainer fixes | Server only. Nothing for the APK. |
+| **Hebrew, Finnish, Catalan** (29 languages) | Each new pack needs the fork's strings (`check-locales.mjs`) or falls back to English. |
+| **TypeScript**: 49 `lib` files are `.ts` now, `history.js` split | Trouble at the merge (above). The fork stays JavaScript. |
+| **NOTICE**: the app store exception covers only Duarte Santos's own App Store and Google Play builds | The fork ships a sideload APK, not through a store, so nothing changes for it. |
+
+**Nothing for the fork:** Christmas fixes, the Coach fixes (Coach off), iPhone and Apple Watch
+fixes, the trainer dashboard, the plan PDF, Strava.
+
+**For and against** (CONFLICTS.md, "Whether to merge at all"; the owner decides):
+- *For:* the Health Connect switches surviving an update, the rest end's saved sound and the hold's
+  end booked with the phone (all three can also come as cherry-picks); the gym equipment stamps
+  and the start-up and restore fixes in the sync code the fork reuses; the rotation's leftovers
+  fix; the effort picker's Done. Then drift: with 1.4.7 the fork would be two releases behind,
+  and 1.4.7 changes stored data (the slot fields, `dayPlanIds`, the equipment stamps). D151 says
+  such a change is merged before the fork falls further behind, gain or not. No security fix
+  reaches the APK, and no runtime dependency changed.
+- *Against:* the size (793 commits past `hevier/main`, 1.4.6 included); twelve conflicting files
+  and the `history.js` split, with S48 and S63 to rebuild and about 370 fork imports pointing at
+  renamed files; `RoutineEditHevy.jsx` to change for `mergeSlotEdit`; much to hide (the
+  training-max settings, the finish summary's routine update, All sets, key lifts, the routine
+  note, the superset breather, the Home measurements card), on top of 1.4.6's list; the
+  `typescript` devDependency; and 1.4.6's own risks (S38 onto the equipment multi-pick, the
+  dumbbell change). Most of the new features land on screens the fork replaces.
 
 ## What release-1.4.6 brings (2026-11-20, `da62470d3`; rechecked 2026-11-22 at `a087aaf33`, 2026-11-27 at `c0c0414fe` and 2026-11-30 at `97f0c9192`, dated v1.4.6 but not tagged yet)
 
