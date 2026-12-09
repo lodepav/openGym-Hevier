@@ -2,6 +2,19 @@
 
 Written by hevier/tools/release-notes.mjs at each release (D52).
 
+## 3.7.1 · 2026-12-09
+
+Based on openGym 1.4.5.
+
+### Fixes and changes
+
+- tar 7.5.24's two new CVEs accepted in dev tooling until tar 8 lands (D26)
+- a missed day names the routine the Calendar planned, two Statistics cards redraw less
+- cdp.mjs import from node -e, D35 wording, 3.2.0's Google login note
+- docs caught up with release-1.4.7 at 6d00b6e25
+- tar 7.5.24's CVE accepted in dev tooling until tar 8 lands (D26)
+- changing the brand of a repeated exercise leaves the first copy's brand alone
+
 ## 3.7.0 · 2026-12-05
 
 Based on openGym 1.4.5.
