@@ -114,6 +114,8 @@ export function setEntryBrand(s, idx, brand) {
     else delete e.hvBrand
     return
   }
+  // A repeat of this exercise still following the gym's brand keeps the one it shows.
+  list(A.entries).forEach((o, i) => { if (o && o !== e && o.id === e.id && typeof o.hvBrand !== 'string') o.hvBrand = entryBrand(s, A, i) || '' })
   e.hvBrand = b
   const key = workoutGym(s, A) || ''
   const byGym = { ...(s.hvMachines?.[e.id] || {}) }
@@ -177,6 +179,7 @@ export function setEntryCable(s, idx, cable) {
   e.hvCable = cable
   stampCable(e, cable)
   if (editingOf(A)) return
+  list(A.entries).forEach((o, i) => { if (o && o !== e && o.id === e.id && !cableOf(o.hvCable)) o.hvCable = entryCable(s, A, i) })
   const key = workoutGym(s, A) || ''
   s.hvCables = { ...(s.hvCables || {}), [e.id]: { ...(s.hvCables?.[e.id] || {}), [key]: cable } }
 }

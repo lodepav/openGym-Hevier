@@ -68,6 +68,17 @@ describe('hevier gyms and machine labels (D28)', () => {
     expect(S.hvMachines[CABLE]).toEqual({ g1: 'Life Fitness' })
   })
 
+  it('a brand or setup changed on a repeat of an exercise leaves the earlier one as it was', () => {
+    const S = state({ hvMachines: { [CABLE]: { g1: 'Life Fitness' } }, hvCables: { [CABLE]: { g1: '2:1' } } })
+    S.active = live([{ id: CABLE, sets: [] }, { id: CABLE, sets: [] }])
+    setEntryBrand(S, 1, 'Matrix')
+    setEntryCable(S, 1, 'x2')
+    expect(entryBrand(S, S.active, 0)).toBe('Life Fitness')
+    expect(entryCable(S, S.active, 0)).toBe('2:1')
+    expect(entryBrand(S, S.active, 1)).toBe('Matrix')
+    expect(S.hvMachines[CABLE]).toEqual({ g1: 'Matrix' })
+  })
+
   it('remembers brands without a gym under its own key', () => {
     const S = state({ equipProfiles: [] })
     S.active = live([{ id: MACHINE, sets: [] }])
