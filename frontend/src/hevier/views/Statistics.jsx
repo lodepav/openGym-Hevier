@@ -6,8 +6,7 @@
 // card whose module or data is missing is not drawn.
 import { useMemo, useState } from 'react'
 import { Navigate, useLocation, useNavigate } from 'react-router-dom'
-import { useShallow } from 'zustand/react/shallow'
-import { useStore } from '../../store/useStore.js'
+import { useSlicedS } from '../lib/sliced-s-run.js'
 import { t, exerciseNameFor, exerciseNameClass } from '../../lib/i18n.js'
 import { fmtNum, todayISO, weekStartOf, isoOf } from '../../lib/format.js'
 import { exOr } from '../../lib/exercises.js'
@@ -38,12 +37,7 @@ export function LinkRow({ icon, title, sub, onClick }) {
   </button>
 }
 
-/** S, drawn again only when one of the fields `keys` (a constant list) changes, not on every store
- *  write. The helpers still get the whole S: one reads further than a page can list (the eighth audit, 2026-11-22). */
-export function useSlicedS(keys) {
-  useStore(useShallow(s => keys.map(k => s.S[k])))
-  return useStore.getState().S
-}
+export { useSlicedS }
 
 // What this page and its helpers read; MuscleSetsCard and WeeklyChart subscribe on their own.
 const READS = ['workouts', 'routines', 'bodyweight', 'modules', 'hvModuleParts', 'checkIn', 'hvStatsLayout', 'unit', 'targetW',

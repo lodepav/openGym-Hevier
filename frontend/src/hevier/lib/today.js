@@ -5,6 +5,7 @@ import { setRuns } from './set-text.js'
 import { isSideSet } from '../../lib/workout-model.js'
 import { planTitle, workoutsByDay } from './calendar.js'
 import { nextPlanned } from './next-planned.js'
+import { pinOn } from './plan-pins.js'
 import { queueOf, queueView, weekTally } from '../../lib/queue.js'
 import { fmtNum, isoOf, startOfWeek, weekStartOf } from '../../lib/format.js'
 import { shownWeight, exUnitOf } from '../../lib/ex-unit.js'
@@ -69,7 +70,11 @@ export function shortNames(names) {
 
 // A past untrained day weekTally counts as planned (a rotation's session moves on instead; the seventh critique, 2026-11-22).
 function missedName(S, iso, wd, today) {
-  if (S.dayPlan?.[iso] === 'rest') return ''
+  const ov = S.dayPlan?.[iso]
+  if (ov === 'rest') return ''
+  // A routine the Calendar planned on the day wins over the weekly plan (D153), unless it was trained elsewhere.
+  const planned = ov && S.routines.find(r => r.id === ov)
+  if (planned) return pinOn(S, iso, ov, today) === 'done' ? '' : planned.name || ''
   const q = queueOf(S)
   const queued = id => !!(q && today >= q.startsOn && S.queue.ids.includes(id))
   const id = [].concat(S.week?.[wd] || []).find(x => !queued(x) && S.routines.some(r => r.id === x))

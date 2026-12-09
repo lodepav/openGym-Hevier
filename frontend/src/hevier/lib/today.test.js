@@ -86,6 +86,12 @@ describe('Today: the week in one row', () => {
     expect(weekStrip(S({ routines: own, week: { 1: 'own' }, workouts: [] }), '2026-11-18')[0]).toMatchObject({ kind: 'missed', name: 'Mobility' })
   })
 
+  it('a past day the Calendar planned a routine on, not trained, is missed under that routine', () => {
+    const s = S({ queue: null, rotation: null, dayPlan: { '2026-11-16': 'la', '2026-11-17': 'ub' }, workouts: [], week: { 1: 'ua' } })
+    const names = Object.fromEntries(routines.map(r => [r.id, r.name]))
+    expect(weekStrip(s, '2026-11-19').slice(0, 2).map(d => [d.kind, d.name])).toEqual([['missed', names.la], ['missed', names.ub]])
+  })
+
   it('starts on Sunday when the profile does, the weekend done', () => {
     const days = weekStrip(S({ weekStart: 0 }), TODAY)
     expect(days[0].iso).toBe('2026-11-15')
