@@ -120,7 +120,7 @@ Based on openGym 1.4.5.
 ### Before you update
 
 - Workouts sent to Hevy now carry each set's time and the gym, when the gym matches one of Hevy's.
-- Sending to Hevy now needs a hevy.com login: Settings, Integrations, Send to Hevy, Log in. Google login does not work there yet; set a Hevy password with "Forgot Password" on hevy.com and log in with that.
+- Sending to Hevy now needs a hevy.com login: Settings, Integrations, Send to Hevy, Log in. Google login works too: it opens Google's sign-in in a popup.
 
 ### New
 

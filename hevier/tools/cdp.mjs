@@ -118,7 +118,8 @@ export const clickJs = needle => `(() => {
 })()`
 
 // Run as a command; screens.mjs imports the helpers above instead.
-if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+// argv[1] is unset when imported from `node -e`.
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
 const [cmd, ...args] = process.argv.slice(2)
 const cdp = await connect()
 try {
