@@ -79,7 +79,14 @@ export function exerciseSummary(S, exId) {
     // A tie keeps the first time it was reached, as upstream's PR marker does.
     if (!had || beatsWeight(exId, w, had.w)) byReps.set(r, { r, w, d: s.d })
   }
-  const reps = [...byReps.values()].sort((a, b) => a.r - b.r)
+  // A rep count is a record only if no higher rep count was lifted as heavy or heavier: 5 at
+  // 75.8 kg makes 4 at 57 kg no record, since the 5 beat it with a rep to spare.
+  const reps = []
+  let bar = null
+  for (const x of [...byReps.values()].sort((a, b) => b.r - a.r)) {
+    if (bar === null || beatsWeight(exId, x.w, bar)) { reps.push(x); bar = x.w }
+  }
+  reps.reverse()
 
   return { metric: h.metric, total: h.total, sessions: h.sessions, series, records, reps }
 }

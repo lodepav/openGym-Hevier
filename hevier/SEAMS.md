@@ -79,6 +79,26 @@ longer needed gets removed, and so does its row.
 | S74 | `frontend/src/components/Modals.jsx` (the sheet's `history.pushState`) | A sheet's history entry carries the page's router state (`usr`), so closing a sheet opened over another sheet no longer leaves the page with a null `location.state`. Workout detail lost its workout that way and went back, closing the exercise sheet when a brand was picked (D150). Both builds, as it is upstream's bug too. Offered as #1510, merged into `release-1.4.6` 2026-11-24; goes at the 1.4.6 merge (take upstream's side of the conflict). | done |
 | S75 | `frontend/src/views/settings-pages.test.jsx` (`NOT_SEARCHABLE`) | Upstream's test that every settings row is in the search fails every December: the Advent calendar row shows only then, the search has no entry for it and the test does not fix the date. The row is listed as not searchable so the suite passes in December. Upstream's code is unchanged; goes once upstream fixes the test or adds the row to the search. Not offered yet. | done |
 
+## Carried upstream changes
+
+Upstream fixes cherry-picked ahead of a merge (D151, `git cherry-pick -x`), so these files differ
+from the merge base without a marker. Each is upstream's own commit, unchanged; the merge that
+brings its release takes upstream's side and drops its line here. Upstream's `CHANGELOG.md` lines
+were left out of each pick.
+
+- From v1.4.6, cherry-picked 2026-12-11: `900ac8c62` the rest's end sound with
+  the app open, with `a5eb6a4a5`, its test's follow-up (`frontend/src/lib/rest-alert-early.test.js`,
+  `frontend/android/app/src/main/java/ch/duartesantos/opengym/RestAlert.java`,
+  `frontend/android/app/src/main/java/ch/duartesantos/opengym/RestCountdownPlan.java`,
+  `frontend/android/app/src/test/java/ch/duartesantos/opengym/RestCountdownPlanTest.java`); `9ed002429` the
+  rest countdown goes foreground before it stops, #1453 (`frontend/android/app/src/main/java/ch/duartesantos/opengym/RestTimerService.java`,
+  `frontend/src/lib/watch-fixes-146.native.test.js`); `d489481bf` a typed value no longer writes
+  the whole profile to the file, #1089 (`frontend/src/store/useStore.js`,
+  `frontend/src/store/useStore.mobile-durable.test.jsx`); `a087aaf33` Health Connect's file out of
+  Google backups (`frontend/android/app/src/main/res/xml/backup_rules.xml`,
+  `frontend/android/app/src/main/res/xml/data_extraction_rules.xml`,
+  `frontend/src/lib/android-backup.test.js`).
+
 ## Upstream contracts the overlay depends on
 
 When one of these changes upstream, the fork's adapter changes. Never revert upstream's change.
