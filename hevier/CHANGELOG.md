@@ -2,6 +2,15 @@
 
 Written by hevier/tools/release-notes.mjs at each release (D52).
 
+## 3.7.2 · 2026-12-11
+
+Based on openGym 1.4.5.
+
+### Fixes and changes
+
+- css-what 8.1.0 for the release gate's CVEs
+- Set Records drop a rep count a higher one beat (D131), four upstream 1.4.6 fixes cherry-picked (D151)
+
 ## 3.7.1 · 2026-12-09
 
 Based on openGym 1.4.5.
