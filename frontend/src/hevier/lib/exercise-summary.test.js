@@ -62,16 +62,28 @@ describe('hevier exercise summary', () => {
     const side = (w, r) => ({ r: 2 * r, done: true, sides: { L: { w, r, done: true }, R: { w, r, done: true } } })
     const s = exerciseSummary(S([W('p', '2026-09-16', [side(28, 11), side(20, 10)])]), BENCH)
     expect(s.records.setVol).toMatchObject({ v: 308, w: 28, r: 11 })
-    expect(s.reps).toEqual([{ r: 10, w: 20, d: '2026-09-16' }, { r: 11, w: 28, d: '2026-09-16' }])
+    expect(s.reps).toEqual([{ r: 11, w: 28, d: '2026-09-16' }])
   })
 
   it('lists the heaviest weight for each rep count, warm-ups left out', () => {
+    // 3 reps at 70 kg is no record: 5 reps were done at 70 kg too.
     expect(exerciseSummary(S(log), BENCH).reps).toEqual([
-      { r: 3, w: 70, d: '2026-10-10' },
       { r: 5, w: 70, d: '2026-09-01' },
       { r: 8, w: 65, d: '2026-10-10' },
       { r: 10, w: 62.5, d: '2026-09-01' },
     ])
+  })
+
+  it('drops a rep count that a higher rep count lifted as heavy or heavier', () => {
+    const s = exerciseSummary(S([W('a', '2026-10-01', [set(57, 4), set(75.8, 5), set(57, 6), set(57, 8),
+      set(49.2, 10), set(40, 12), set(33, 16)])]), BENCH)
+    expect(s.reps.map(x => [x.r, x.w])).toEqual([[5, 75.8], [8, 57], [10, 49.2], [12, 40], [16, 33]])
+  })
+
+  it('an assistance machine keeps a rep count only if it took less help than every higher one', () => {
+    if (!ASSIST) return
+    const s = exerciseSummary(S([W('a', '2026-10-01', [set(30, 5), set(20, 8), set(25, 10)], ASSIST)]), ASSIST)
+    expect(s.reps.map(x => [x.r, x.w])).toEqual([[8, 20], [10, 25]])
   })
 
   it('an assistance machine has no tonnage, and its record is the least help', () => {
