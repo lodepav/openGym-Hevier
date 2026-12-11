@@ -240,7 +240,7 @@ frontend	convert-source-map@2.0.0
 frontend	cookie@1.1.1
 frontend	cross-spawn@7.1.2
 frontend	css-select@7.0.0
-frontend	css-what@8.0.0
+frontend	css-what@8.1.0
 frontend	cssom@0.5.0
 frontend	debug@4.4.3
 frontend	define-lazy-prop@2.0.0
