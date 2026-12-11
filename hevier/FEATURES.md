@@ -195,6 +195,9 @@ Upstream's training logic stays as it is: progression, 1RM, recovery, sync and s
 | Android back goes up a page the app opened, even when the WebView says it cannot | S16 | Offered (#1092, merged into `release-1.4.6` 2026-11-23; S16 keeps only the fork's tab list at the 1.4.6 merge) |
 | The updater falls back to the API's asset link when github.com's fails | S56 | Ported (#1084, released in v1.4.5; S56 is gone) |
 | Android 13 and later only | D116 | Fork |
+| Android rest: the end sound plays with the app open, and a rest already over no longer crashes the countdown (#1453) | D151 | Ported (upstream's `900ac8c62` and `9ed002429`, released in v1.4.6, cherry-picked 2026-12-11) |
+| Typing a value no longer writes the whole profile to the phone's file (#1089) | D151 | Ported (upstream's `d489481bf`, released in v1.4.6, cherry-picked 2026-12-11) |
+| What was read from Health Connect stays out of Google backups and phone transfers | D151 | Ported (upstream's `a087aaf33`, released in v1.4.6, cherry-picked 2026-12-11) |
 | No Garmin watch link (its exported binding service removed from the manifest) and no microphone | D106 | Fork |
 | Left out of the APK and the UI: the Wear OS app, Zepp, NFC stickers, Film a set, the tour, the icon picker, seasonal themes | D100 | Fork |
 

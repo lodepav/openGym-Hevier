@@ -50,8 +50,10 @@ the Stats → Effort card reading only your ratings. **Decided 2026-12-03 (D151)
 merged.** Releases are merged only for a real gain; a fix that matters can be cherry-picked on
 its own (the rest crash is the candidate, the owner's call). The fork is now one release behind;
 1.4.7 is weighed when tagged, with its routine format change in mind (read ahead in "What
-release-1.4.7 brings"), and 1.4.8's equipment items against the fork's cable setups. None of
-1.4.6 has been cherry-picked yet (2026-12-09).
+release-1.4.7 brings"), and 1.4.8's equipment items against the fork's cable setups. **Cherry-picked 2026-12-11** (D151): the Android rest end sound
+(`900ac8c62`) and crash (`9ed002429`, #1453), typing not writing the whole profile (`d489481bf`,
+#1089) and Health Connect's file out of backups (`a087aaf33`); listed in SEAMS.md, "Carried
+upstream changes". Save as routine and the Stats → Effort card stay for the merge.
 
 **Checked 2026-12-09: `release-1.4.7` is close to a tag.** It is at `6d00b6e25` (2026-12-08),
 whose CHANGELOG already has a `## v1.4.7 (YYYY-MM-DD)` section with the date still open, and the
