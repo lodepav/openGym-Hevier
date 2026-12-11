@@ -86,8 +86,9 @@ from the merge base without a marker. Each is upstream's own commit, unchanged; 
 brings its release takes upstream's side and drops its line here. Upstream's `CHANGELOG.md` lines
 were left out of each pick.
 
-- From v1.4.6, cherry-picked 2026-12-11: `900ac8c62` the rest's end sound with the app open
-  (`frontend/android/app/src/main/java/ch/duartesantos/opengym/RestAlert.java`,
+- From v1.4.6, cherry-picked 2026-12-11: `900ac8c62` the rest's end sound with
+  the app open, with `a5eb6a4a5`, its test's follow-up (`frontend/src/lib/rest-alert-early.test.js`,
+  `frontend/android/app/src/main/java/ch/duartesantos/opengym/RestAlert.java`,
   `frontend/android/app/src/main/java/ch/duartesantos/opengym/RestCountdownPlan.java`,
   `frontend/android/app/src/test/java/ch/duartesantos/opengym/RestCountdownPlanTest.java`); `9ed002429` the
   rest countdown goes foreground before it stops, #1453 (`frontend/android/app/src/main/java/ch/duartesantos/opengym/RestTimerService.java`,

@@ -51,7 +51,7 @@ merged.** Releases are merged only for a real gain; a fix that matters can be ch
 its own (the rest crash is the candidate, the owner's call). The fork is now one release behind;
 1.4.7 is weighed when tagged, with its routine format change in mind (read ahead in "What
 release-1.4.7 brings"), and 1.4.8's equipment items against the fork's cable setups. **Cherry-picked 2026-12-11** (D151): the Android rest end sound
-(`900ac8c62`) and crash (`9ed002429`, #1453), typing not writing the whole profile (`d489481bf`,
+(`900ac8c62`, its test `a5eb6a4a5`) and crash (`9ed002429`, #1453), typing not writing the whole profile (`d489481bf`,
 #1089) and Health Connect's file out of backups (`a087aaf33`); listed in SEAMS.md, "Carried
 upstream changes". Save as routine and the Stats → Effort card stay for the merge.
 
