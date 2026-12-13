@@ -55,6 +55,20 @@ release-1.4.7 brings"), and 1.4.8's equipment items against the fork's cable set
 #1089) and Health Connect's file out of backups (`a087aaf33`); listed in SEAMS.md, "Carried
 upstream changes". Save as routine and the Stats → Effort card stay for the merge.
 
+**Checked 2026-12-13: still no v1.4.7 tag, release QA under way.** `release-1.4.7` is at
+`a6fe91782` (2026-12-13, iOS build 87), 134 commits past `6d00b6e25` (QA builds 85 to 87 and the
+fix PRs merged on 2026-12-13). The CHANGELOG's v1.4.7 date is still open; the Android versionCode
+stays 20059. It is 533 commits past v1.4.6 (405 without the merges) and 927 past `hevier/main`.
+**No npm dependency changed since `6d00b6e25`.** `upstream/main` is still v1.4.6 (`97f0c9192`;
+its GitHub release went out 2026-12-02). A v1.4.6.1 (2026-12-07, `play-wear-fix`, no tag) is the
+Wear OS watch app for Google Play only, nothing for the fork (D100). No new upstream branch has a
+commit `release-1.4.7` lacks, besides `cla-signatures`. Milestones: v1.4.6 is still open, due
+today (3 open, 17 closed); v1.4.7 13 open, 12 closed; v1.4.8 7 open, 8 closed; v1.4.9 4 closed.
+The 1.4.7 CHANGELOG now thanks @lodepav (`8499bfebb`, "whose fixes landed through other PRs"),
+without naming which. What the new commits mean is in "Since 2026-12-09" under "What
+release-1.4.7 brings"; the fork's PRs in "2026-12-13" under the PR section. The trial merge was
+not redone.
+
 **Checked 2026-12-09: `release-1.4.7` is close to a tag.** It is at `6d00b6e25` (2026-12-08),
 whose CHANGELOG already has a `## v1.4.7 (YYYY-MM-DD)` section with the date still open, and the
 version strings say 1.4.7. It is 399 commits past v1.4.6 (300 without the merges; 1,097 files,
@@ -178,7 +192,7 @@ git branch -r | grep release-                        # new release branches?
 git show upstream/release-X.Y.Z:CHANGELOG.md | awk '/^## v1.4.1/{exit} {print}'   # since our base
 ```
 
-## What release-1.4.7 brings (2026-12-09, `6d00b6e25`, not tagged yet)
+## What release-1.4.7 brings (2026-12-09, `6d00b6e25`; rechecked 2026-12-13 at `a6fe91782`, not tagged yet)
 
 Read from its CHANGELOG (`## v1.4.7 (YYYY-MM-DD)`), `git log v1.4.6..upstream/release-1.4.7` and
 a trial merge into `hevier/main` in a throwaway worktree (`git merge --no-commit`, then aborted).
@@ -240,6 +254,25 @@ working, but S48 and S63 have to be put back in the new files by hand. `routine-
 **Nothing for the fork:** Christmas fixes, the Coach fixes (Coach off), iPhone and Apple Watch
 fixes, the trainer dashboard, the plan PDF, Strava.
 
+**Since 2026-12-09** (`6d00b6e25..a6fe91782`, 134 commits, no dependency change). Of the seam
+files, these changed again: `sheets.jsx` (17 commits, among them `DayOverride`, S67), `Workout.jsx`
+(5), `lib/history.ts` (2, S48 and S63 still to move), `lib/import-csv.js` (S19), `lib/session-start.js`
+(S40), `Media.jsx` (S71), `MuscleExplorer.jsx` (S38), `QueueRow.jsx`, `Stats.jsx`, `Settings.jsx`
+and `App.jsx`. Expect the same conflicting files, with more hunks.
+
+| Upstream | Fork impact |
+|---|---|
+| **Hold each rep** (`e3c9c74f4`, `9a035326d`): `repHold` on a rep slot ("3 × 10 · hold 5 s"), a stepper in Exercise settings, a tag and a counting guide in the workout | A new routine slot field. Not D89 (a set as a timed hold, #1093): here every rep is held. The fork's routine editor would drop it on its first edit, like the training max (point 1 above); the fork's workout (D127) draws no tag or guide. D105 says new set fields get a place: decide at the merge. |
+| **Rotation: loop routines no longer show on their old weekdays** (#1913, `641d06cdb`): `loopIds` in `lib/queue.ts` and `api/queue.js`, used by `effectiveRoutineIds` | **Meets D124, D153 and S63.** A gain if the TBJP loop has rest days. The rotation day sheet now heads "Rotation, Next: …" (`73ff2e3e5`, `DayOverride`, near S67), which the fork's Calendar opens. Home's "Change today's plan" in rotation mode (#1974) is on upstream's Home (D134 replaces it). |
+| **Rest timer counts on after the rest ends** (#1979, `7bd3740f4`, `RestTimer.jsx`) | The fork's `RestDock` and `ClockSheet` import only helpers from `RestTimer.jsx`, so the count-on does not show; D70's bar still goes when the rest is over. |
+| **Per-side timed hold: the other side starts after the switch pause** (#1854, `570f435f7`, `useUI.js`, `Workout.jsx`); a hold rated in RPE from its set menu (`890cec910`) | Meets D53, D55 and D89's holds. The `useUI` half reaches the fork's workout; check a per-side plank on the emulator after the merge. The set menu is upstream's; the fork's effort column (D6) has its own. |
+| **Search: single, one and unilateral find each other** (`ae8dc5ed5`, `8ed28503b`, `22656bfe1`, `lib/exercises.ts`) | The picker's search the fork reuses; D73's other names and D36's brand search sit beside it. A small gain. |
+| **1RM and records for rest-pause and cluster sets** (`29e6861ba`, `d9fd3bb33`); % back-off on loadable weights; training-max plan lines | Progression and set types the owner does not use. |
+| **Health: only the reads the build declares** (`4f8851342`, `7da000774`) | The Play flavour only. The fork builds `sideload`, which keeps the full list. |
+| **Sync: a plain push when a firewall refuses gzip** (#1947, `useStore.js`) | Logic the fork reuses unedited; only for a server behind ModSecurity or CrowdSec. |
+| **Media: a tap plays the clip inside the gesture** (`87a8cfccb`) | `Media.jsx`, S71's file: one more conflict hunk. |
+| Tags and chips in sentence case, exercise names in running text, Start's favourites first, Preview with pictures (#1856), Share's session volume, Garmin's uptime fix (#1928) and the Instinct Crossover, api SIGTERM, MCP `list_favourites`, Wear OS round screens, Japanese catalogue | Mostly upstream's screens (D126, D132, D87) or not in the APK. Garmin's fixes come along (D106). The new strings reach the locale packs. |
+
 **For and against** (CONFLICTS.md, "Whether to merge at all"; the owner decides):
 - *For:* the Health Connect switches surviving an update, the rest end's saved sound and the hold's
   end booked with the phone (all three can also come as cherry-picks); the gym equipment stamps
@@ -248,7 +281,7 @@ fixes, the trainer dashboard, the plan PDF, Strava.
   and 1.4.7 changes stored data (the slot fields, `dayPlanIds`, the equipment stamps). D151 says
   such a change is merged before the fork falls further behind, gain or not. No security fix
   reaches the APK, and no runtime dependency changed.
-- *Against:* the size (793 commits past `hevier/main`, 1.4.6 included); twelve conflicting files
+- *Against:* the size (927 commits past `hevier/main` on 2026-12-13, 1.4.6 included); twelve conflicting files
   and the `history.js` split, with S48 and S63 to rebuild and about 370 fork imports pointing at
   renamed files; `RoutineEditHevy.jsx` to change for `mergeSlotEdit`; much to hide (the
   training-max settings, the finish summary's routine update, All sets, key lifts, the routine
@@ -384,7 +417,35 @@ sync-app route; it can stay off), Strava, the calendar feed, the Apple Watch, We
 redesigns, Danish, Bengali, Czech, Persian, Indonesian, Lithuanian and Vietnamese (take upstream's
 locales, rule C), the website and the routines library.
 
-## The fork's PRs and issues upstream (2026-10-24, checked 2026-10-25, 2026-10-29, 2026-11-02, 2026-11-03, 2026-11-06, 2026-11-08, 2026-11-09, 2026-11-12, 2026-11-14, 2026-11-20, 2026-11-22, 2026-11-23 and 2026-11-27)
+## The fork's PRs and issues upstream (2026-10-24, checked 2026-10-25, 2026-10-29, 2026-11-02, 2026-11-03, 2026-11-06, 2026-11-08, 2026-11-09, 2026-11-12, 2026-11-14, 2026-11-20, 2026-11-22, 2026-11-23, 2026-11-27, 2026-12-09 and 2026-12-13)
+
+**2026-12-13:** the ten that `release-1.4.6` carried are **released in v1.4.6** (tag `97f0c9192`)
+and were closed by the maintainer on 2026-12-02, each with "Rebuilt this in 1.4.6. Thanks
+@lodepav!" (#1514: "Your idea is in 1.4.6"). None shows as a GitHub merge. The 1.4.6 changelog
+credits each. Searched for every open one: commit messages on all upstream branches (by number
+and by key words), the 1.4.7 changelog, the code on `release-1.4.7`, and each PR's and issue's
+comments and timeline. No maintainer comment, review, label or milestone on any. None is in an
+upstream branch. Four meet upstream work done from someone else's issue or PR:
+
+| # | What happened | Upstream | What the fork can drop |
+|---|---|---|---|
+| #1508 | Taken as is, co-authored | `8a811bed3`, v1.4.6 | Nothing of its own (the cap sync files) |
+| #1510 | Taken as is, co-authored | `f3da54e72`, v1.4.6 | S74 at the 1.4.6 merge |
+| #1511, #1512 | Taken as is, co-authored | `1776d67a1`, `8ac55ada5`, v1.4.6 | S73, S70 at the 1.4.6 merge |
+| #1513 | Taken as is, co-authored | `e6b41e1fe`, v1.4.6 | S71 at the 1.4.6 merge |
+| #1514 | Rebuilt from the idea, credited (15% off asks first) | `791faa85b`, v1.4.6; 1.4.7's MCP `log_bodyweight` asks the same (#1736) | S72 by hand at the 1.4.6 merge |
+| #1374 | Rebuilt, credited (`S.warmupEffort`) | `8f2aab956`, v1.4.6 | D120's switch, onto upstream's |
+| #1213 (#1079) | Rebuilt, credited, Done included | `a17b1b28d`, v1.4.6 | S50 at the 1.4.6 merge |
+| #1211 (#1082) | Rebuilt, credited | `fab4ef8fa`, v1.4.6 | D36's search, once the brands are upstream's (D104 keeps them the fork's) |
+| #1097 | Rebuilt, credited | `13bc50168`, v1.4.6 | Nothing: D94's feed card stays |
+| #1092, #1293 | Merged | `ab2a1afb2`, `1e9139f2d`, v1.4.6 | S16 down to the tab list; #1293 is the change S63 and S67 sit on |
+| #1376 | Not taken. 1.4.7's **Update the routine after a workout** (`0df0f939f`, `8f734ac19`) does the same from #1705 (cdkooistra), #1581 and #1408 (Alex-Keyes, open), with no credit to #1376; #1408's CodeRabbit summary lists #1376 as related | `release-1.4.7` | Not D35 itself (the fork's Finish sheet, D132), but #1376 can be closed once 1.4.7 is tagged |
+| #1088, #1362 | Not taken. 1.4.7's weigh-in sources (`1b4485afc`, #1647 by thedandano, open) name #1088 as related: "If #1088 lands, it confirms where the numbers came from" | `release-1.4.7` | Nothing: D32 stays |
+| #1093 | Not taken. THEclaudi1's #1836 (a one-side timed hold is half a muscle set, in 1.4.7) cross-references it; 1.4.7's Hold each rep (`repHold`) is a different thing | `release-1.4.7` | Nothing: D89 and S48 stay |
+| #1157 | Not taken. sharishtht's issue #1865 (add or remove muscles from Weekly sets) says it touches the same four files and is compatible | none | Nothing |
+| #1375 | Not taken. Only a user's comment (2026-11-30) asking for a countdown on planned cardio | none | Nothing |
+| #901, #1085, #1090, #1091, #1098, #1156, #1158, #1161, #1214, #1235, #1237, #1361, #1377 | Untouched. `AUTO_BACKUP_KEEP` is still fixed at 14 (#1091), no `sideOrder` (#1085), no `startFromLast` (#1161), no `bwV` (#1214), no 5-second wheel step (#1156), no module parts (#1235), no reps side rest switch (#1377). 1.4.6's own APK notice (`9ce1a1b23`) stays the nearest to #1098, MCP routine folders (#1740) and Hevy CSV measurements (#1666) the nearest to #1158 | none | Nothing yet |
+| #1077, #1078, #1080, #1081, #1087, #1159, #1236 (issues) | Untouched: no comment, no cross-reference from upstream work | none | Nothing yet |
 
 **2026-11-08:** nothing moved. No comment or state change on any of the fork's PRs or issues, #988
 unchanged since 2026-11-05 (no milestone), #849 still on v1.4.5 and #638 on v1.4.8.
