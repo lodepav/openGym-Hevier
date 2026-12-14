@@ -3,7 +3,7 @@
 // a mark per week, the frozen week washed, a tapped week's reason, the how-to once. And your own
 // flame and freeze (components/StreakIconPicker.jsx) replacing the defaults everywhere.
 import React, { act } from 'react'
-import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createRoot } from 'react-dom/client'
 import { DEF, useStore } from '../store/useStore.js'
 import { useUI } from '../store/useUI.js'
@@ -13,6 +13,10 @@ import { StreakFlame, Freezes } from './Streak.jsx'
 import { StreakIconPicker } from './StreakIconPicker.jsx'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
+
+// [hevier] S76: a fixed mid-month Wednesday, so two weeks back stays in the month the calendar opens on
+vi.useFakeTimers({ toFake: ['Date'] }); vi.setSystemTime(new Date('2026-06-17T12:00:00'))
+afterAll(() => { vi.useRealTimers() })
 
 const clone = v => JSON.parse(JSON.stringify(v))
 const mounted = []
