@@ -55,6 +55,15 @@ release-1.4.7 brings"), and 1.4.8's equipment items against the fork's cable set
 #1089) and Health Connect's file out of backups (`a087aaf33`); listed in SEAMS.md, "Carried
 upstream changes". Save as routine and the Stats → Effort card stay for the merge.
 
+**v1.4.7 is tagged and not merged** (tagged 2026-12-13 at `30ae44c57`, one commit past
+`a6fe91782` checked below: the CHANGELOG date and the iOS build number). **Decided 2026-12-14
+(D151):** not merged; the fork waits for 1.4.8 and weighs it then. Cherry-picked instead:
+`00b1ec7e6` (#1694), `c04ab3b29` (#1709), `88768a218` (#1824), `570f435f7` (#1854) and
+`0bb5ae1ce` (#1841), listed in SEAMS.md, "Carried upstream changes". Not pickable on their own,
+so they wait for the merge: the rotation's loop weekdays (`641d06cdb`, needs the `history.ts`
+split), the gym equipment stamps (#1723, need 1.4.6's code) and the leftovers fix (#1648, its
+follow-up `8e985d941` does not apply).
+
 **Checked 2026-12-13: still no v1.4.7 tag, release QA under way.** `release-1.4.7` is at
 `a6fe91782` (2026-12-13, iOS build 87), 134 commits past `6d00b6e25` (QA builds 85 to 87 and the
 fix PRs merged on 2026-12-13). The CHANGELOG's v1.4.7 date is still open; the Android versionCode

@@ -98,6 +98,20 @@ were left out of each pick.
   Google backups (`frontend/android/app/src/main/res/xml/backup_rules.xml`,
   `frontend/android/app/src/main/res/xml/data_extraction_rules.xml`,
   `frontend/src/lib/android-backup.test.js`).
+- From v1.4.7, cherry-picked 2026-12-14: `00b1ec7e6` the Health Connect switches survive an app
+  update, #1694 (`frontend/android/app/src/main/res/xml/backup_rules.xml`,
+  `frontend/android/app/src/main/res/xml/data_extraction_rules.xml`,
+  `frontend/src/lib/android-backup.test.js`, `frontend/src/lib/health-sync.js`,
+  `frontend/src/lib/health-sync.durable.test.js`, `frontend/src/lib/mobile.js`); `c04ab3b29` the
+  rest end uses the saved sound and tone, #1709
+  (`frontend/android/app/src/main/java/ch/duartesantos/opengym/RestAlert.java`,
+  `frontend/src/lib/rest-alert.native.test.js`); `88768a218` a timed hold started by hand books
+  its end with the phone, #1824 (`frontend/src/store/useUI.js`,
+  `frontend/src/store/useUI.native-rest.test.js`); `570f435f7` a per-side timed hold's other side
+  starts after the switch pause, #1854 (`frontend/src/store/useUI.js`, `frontend/src/views/Workout.jsx`,
+  `frontend/src/views/Workout.auto-holds.test.jsx`); `0bb5ae1ce` the effort picker's Done and
+  Clear rating are there from the start, #1841 (`frontend/src/sheets.jsx`,
+  `frontend/src/sheets.effort-picker.test.jsx`).
 
 ## Upstream contracts the overlay depends on
 

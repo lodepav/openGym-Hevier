@@ -198,6 +198,11 @@ Upstream's training logic stays as it is: progression, 1RM, recovery, sync and s
 | Android rest: the end sound plays with the app open, and a rest already over no longer crashes the countdown (#1453) | D151 | Ported (upstream's `900ac8c62` (with `a5eb6a4a5`) and `9ed002429`, released in v1.4.6, cherry-picked 2026-12-11) |
 | Typing a value no longer writes the whole profile to the phone's file (#1089) | D151 | Ported (upstream's `d489481bf`, released in v1.4.6, cherry-picked 2026-12-11) |
 | What was read from Health Connect stays out of Google backups and phone transfers | D151 | Ported (upstream's `a087aaf33`, released in v1.4.6, cherry-picked 2026-12-11) |
+| Health Connect's switches survive an app update (#1694) | D151 | Ported (upstream's `00b1ec7e6`, released in v1.4.7, cherry-picked 2026-12-14) |
+| Android rest: the end uses the saved sound and tone (#1709) | D151 | Ported (upstream's `c04ab3b29`, released in v1.4.7, cherry-picked 2026-12-14) |
+| A timed hold started by hand rings when it is done, with the phone locked (#1824) | D151 | Ported (upstream's `88768a218`, released in v1.4.7, cherry-picked 2026-12-14) |
+| A per-side timed hold starts the other side after the switch pause (#1854) | D151 | Ported (upstream's `570f435f7`, released in v1.4.7, cherry-picked 2026-12-14) |
+| The effort picker's Done and Clear rating are there from the start (#1841) | D151 | Ported (upstream's `0bb5ae1ce`, released in v1.4.7, cherry-picked 2026-12-14) |
 | No Garmin watch link (its exported binding service removed from the manifest) and no microphone | D106 | Fork |
 | Left out of the APK and the UI: the Wear OS app, Zepp, NFC stickers, Film a set, the tour, the icon picker, seasonal themes | D100 | Fork |
 
