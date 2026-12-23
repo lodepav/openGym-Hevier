@@ -103,3 +103,8 @@ vulnerabilities:
     purls: ["pkg:npm/tar@7.5.24"]
     statement: HIGH, fixed only in tar 8; dev tooling only (@capacitor/cli in frontend/, node-gyp and pacote in watch-zepp/), which unpacks its own templates, Node headers and npm packages, never an archive from a user, and is never shipped in the APK; for Capacitor and npm to move to tar 8
     expired_at: 2027-01-18
+  # plist's fix is only in plist 5 (ESM only); @capacitor/cli 8 and 9, native-run and simple-plist ask for plist 3.
+  - id: CVE-2026-124078
+    purls: ["pkg:npm/plist@3.1.1"]
+    statement: HIGH, fixed only in plist 5; dev tooling only (@capacitor/cli, native-run and xcode's simple-plist in frontend/), which read the iOS project's files and a connected iPhone's answers, and 3.1.1's parser reads XML only, never a binary list; never shipped in the APK; for Capacitor to move to plist 5
+    expired_at: 2027-01-18

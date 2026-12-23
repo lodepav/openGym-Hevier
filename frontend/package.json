@@ -45,6 +45,7 @@
     "vitest": "^4.1.12"
   },
   "overrides": {
+    "domutils": "4.1.2",
     "glob": "14.0.6"
   }
 }

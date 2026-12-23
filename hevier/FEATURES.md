@@ -10,7 +10,7 @@ Each fork feature is listed once, with the decision that describes it in [DECISI
 | **Ported** | Built ahead of an upstream release that already has it. Upstream's version replaces it at that merge. |
 | **Removed** | Was in the fork until a later decision took it out; listed so it can still be found. |
 
-A row with a seam number (S52) in place of a decision is a small change that has no decision of its own; [SEAMS.md](SEAMS.md) describes it. The marks were last checked against upstream's v1.4.6 and `release-1.4.7` on 2026-12-13.
+A row with a seam number (S52) in place of a decision is a small change that has no decision of its own; [SEAMS.md](SEAMS.md) describes it. The marks were last checked against upstream's v1.4.7 and `release-1.4.8` on 2026-12-23.
 
 Upstream's training logic stays as it is: progression, 1RM, recovery, sync and storage. Where the fork behaves differently, it wraps upstream's helpers rather than changing them.
 
@@ -38,7 +38,7 @@ Upstream's training logic stays as it is: progression, 1RM, recovery, sync and s
 | The ⏱ Timer remembers its last time and counts down on a ring | D10 | Offered (#1078, issue; PR #1361, a Timer and a Stopwatch in the header) |
 | Live PR trophy on the set as it is ticked, with a toast; upstream's Record trophies switch turns both off | D22, D51, D107 | Fork (upstream 1.4.5 has its own trophy at the tick; the fork keeps its own, per brand label, D107) |
 | Pause the workout from the footer's Settings, and Next exercise when the rest ends (upstream's #976, #1017) in the fork's workout | D107 | Fork |
-| "Update the routine too" on the Finish sheet when a workout changed its routine | D35, D129, D132 | Offered (#1376: removed, swapped and reordered exercises with Undo, against the routine as the workout started; no set counts; not taken, 1.4.7's Update the routine after a workout does the same from other PRs, close #1376 once 1.4.7 is tagged) |
+| "Update the routine too" on the Finish sheet when a workout changed its routine | D35, D129, D132 | Offered (#1376: removed, swapped and reordered exercises with Undo, against the routine as the workout started; no set counts; not taken, 1.4.7's Update the routine after a workout does the same from other PRs, so #1376 was closed 2026-12-14) |
 | The fork's screens show and type an exercise in its own weight unit (upstream's pin since 1.4.4, #657) | D41 | Fork |
 | TIME column with a count-up timer for cardio and holds | D53 | Offered (#1375: the count-up clock on a cardio set, whole minutes; holds already run by themselves upstream) |
 | Workout note below the workout's name and on the feed cards | D54, D127 | Fork |
@@ -88,7 +88,7 @@ Upstream's training logic stays as it is: progression, 1RM, recovery, sync and s
 |---|---|---|
 | A gym per workout (an equipment profile); brand labels on machine and cable exercises, any exercise via ⋮ → Add label | D28 | Offered (a comment on #988; built in release-1.4.5 as Numbers per gym, with the brand as a label. The fork keeps its own, D104) |
 | PREVIOUS and last time's prefilled sets read the machine's brand and cable setup, refilled when the gym or brand changes | D82 | Fork |
-| Cable setup 1:1 / 2:1 / ×2, ×2 logged per stack | D43 | Offered (#1081, issue) |
+| Cable setup 1:1 / 2:1 / ×2, ×2 logged per stack | D43 | Offered (#1081, issue; closed 2026-12-14 as a duplicate of #671, which is not built yet) |
 | Exercise search by machine brand | D36 | Offered (#1082, issue; PR #1211; rebuilt from its idea and released in v1.4.6, closed 2026-12-02, in the picker, the Library and the muscle map; the fork's search stays while D104 keeps the brands the fork's) |
 | Gym picker: your gyms, gyms nearby from OpenStreetMap, custom gym | D47 | Fork (upstream has its own gym search on OpenStreetMap, `lib/gym-places.js`) |
 | Picker filters by the workout's gym; Gyms & equipment page | D62 | Fork (body weight as a profile's own tick offered as #1159, issue; PR #1214) |
@@ -189,7 +189,7 @@ Upstream's training logic stays as it is: progression, 1RM, recovery, sync and s
 | Music card on the heart rate page: what plays, with play, pause and skip (Android, opt-in) | D152 | Fork |
 | Month widget on the home screen | D44 | Fork (upstream 1.4.5 has its own Android widgets and workout notification, beside the fork's, D110) |
 | Smaller APK: no barcode scanner, R8 shrinking | D50 | Fork (the scanner serves the gym check-in the fork hides) |
-| A newer version offers itself in the app, with Install and Not now | D77 | Offered (#1098) |
+| A newer version offers itself in the app, with Install and Not now | D77 | Offered (#1098; closed 2026-12-14, upstream's own version is in v1.4.6, at most once a day; it can replace the fork's at that merge) |
 | A lean APK, with the exercise pictures downloaded once and kept across updates; a full APK beside it | D115 | Fork |
 | Auto-backup keeps five copies, not fourteen | S52 | Offered (#1091, as a choice of 5, 14, 30 or 60; S52 goes when merged) |
 | Android back goes up a page the app opened, even when the WebView says it cannot | S16 | Ported (#1092, merged into `release-1.4.6` 2026-11-23, released in v1.4.6; S16 keeps only the fork's tab list at the 1.4.6 merge) |
