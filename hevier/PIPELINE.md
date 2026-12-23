@@ -495,6 +495,22 @@ locales, rule C), the website and the routines library.
   pulley ratio idea moved there. #671 is open on the v1.4.8 milestone, not built. D43 stays.
 - **#1376** by the fork, since 1.4.7's Update the routine after a workout covers it. D35 stays (D132).
 
+The same day all 15 were rebased onto `release-1.4.8` (`e05c6adf9`) and now target it: #901, #1085,
+#1090, #1091, #1156, #1157, #1158, #1161, #1214, #1235, #1237, #1361, #1362, #1375 and #1377. The
+branches and commits in the tables below are the old ones. What changed in them:
+- **#1235** reaches the new 1.4.8 places (Home's measurements card, the streak line of the shared
+  workout, Wrapped's body row, the page-layout links, the Stats tiles). "Share as image" in the
+  workout menu stays with Motivation off, as upstream has it. **#1237** still includes #1235.
+- **#1090**'s "0 findings" is out of date: Trivy finds 88 on 1.4.8 and 39 on the branch, from
+  advisories published since.
+- **#1091** has its row in the settings search.
+- CodeRabbit found seven real faults, fixed the same day: right side first did not switch off (#1085),
+  a switch pause ran on into a superset partner (#1377), a starter plan with nothing left said
+  "loaded" and a Japanese label (#1214), a rotation with a weekly target ignored main muscles only
+  and the search missed that switch (#1157), a swap handed the cardio clock to another row (#1375).
+- Upstream's `SetVideo.test.jsx` fails about every other run on plain `release-1.4.8`: a red
+  `frontend` with only that file in it is not the PR's.
+
 On **#1080** (the heart-rate strap) a user asked for it on 2026-12-15, to record everything on the
 phone and send Garmin one FIT file; no answer from the maintainer.
 

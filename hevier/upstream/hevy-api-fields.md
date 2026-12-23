@@ -5,7 +5,7 @@ these through seam S21 (`frontend/src/hevier/lib/hevy-more.js`, D31) and deletes
 once upstream's `lib/import-hevy.js` does the same. The routine folders (D30) are left out here:
 they need D13's folders, which upstream doesn't have. **Status (2026-11-20):** sent in #815; 1.4.5
 took items 3 to 5 (rest times, rep ranges, notes). Items 1, 2, 6 and 7 and the routine folders,
-which upstream now has, are offered again in #1158 (open, on `release-1.4.6`).
+which upstream now has, are offered again in #1158 (open, on `release-1.4.8`).
 
 Each item is small and independent, so they can be separate pull requests.
 
