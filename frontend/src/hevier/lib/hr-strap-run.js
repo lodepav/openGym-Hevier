@@ -111,7 +111,12 @@ export function initHrStrap(store) {
         const rec = await H.recording({ session: id }).catch(() => null)
         if (!rec) return
         const samples = parseRecording(rec.text)
-        if (samples.length) store.update(s => { mergeStrap(s, id, samples) })
+        if (samples.length) {
+          let changed = false
+          store.update(s => { changed = mergeStrap(s, id, samples) })
+          // Finish wrote the day's auto-backup before the strap settled (~1.5 s later): write again so it carries the heart rate.
+          if (changed) store.autoBackupNow?.()
+        }
       } else if (S?.active?.id === id) { pending.add(id); return }
       pending.delete(id)
       await H.clear({ session: id }).catch(() => {})
