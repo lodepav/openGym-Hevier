@@ -157,17 +157,21 @@ describe('hevier: Statistics and Measures (M6)', () => {
   })
 
   it('the Sets per muscle tile opens its card on Week, the tile’s period (the tenth critique, 2026-11-22)', () => {
-    render(['/stats'], { workouts: [workout(daysAgo(40))] })
-    const on = () => container.querySelector('[data-card="sets"] .hv-chip[aria-pressed="true"]').textContent
-    // The card still opens on the shortest period with a set (D144).
-    expect(on()).toBe('Year')
-    const tile = container.querySelector('[data-tile="sets"]')
-    expect(tile.tagName).toBe('BUTTON')
-    act(() => tile.click())
-    expect(on()).toBe('Week')
-    act(() => byText('.hv-chip', 'Month').click())
-    act(() => tile.click())
-    expect(on()).toBe('Week')
+    vi.useFakeTimers()
+    vi.setSystemTime(new Date('2026-11-22T12:00:00'))
+    try {
+      render(['/stats'], { workouts: [workout(daysAgo(40))] })
+      const on = () => container.querySelector('[data-card="sets"] .hv-chip[aria-pressed="true"]').textContent
+      // The card still opens on the shortest period with a set (D144).
+      expect(on()).toBe('Year')
+      const tile = container.querySelector('[data-tile="sets"]')
+      expect(tile.tagName).toBe('BUTTON')
+      act(() => tile.click())
+      expect(on()).toBe('Week')
+      act(() => byText('.hv-chip', 'Month').click())
+      act(() => tile.click())
+      expect(on()).toBe('Week')
+    } finally { vi.useRealTimers() }
   })
 
   it('All statistics: the Muscles card keeps its bars without target ranges (D139)', () => {

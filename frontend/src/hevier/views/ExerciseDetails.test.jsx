@@ -215,9 +215,10 @@ describe('hevier: exercise details (seam S10)', () => {
   })
 
   it('gives a best 1RM that is the heaviest single the heaviest tile, not a second one', () => {
+    const yr = new Date().getFullYear()
     open([
-      { id: 'a', d: '2026-08-05', entries: [{ id: EX.id, sets: [{ w: 100, r: 1, done: true }] }] },
-      { id: 'b', d: '2026-04-06', entries: [{ id: EX.id, sets: [{ w: 60, r: 12, done: true }] }] },
+      { id: 'a', d: `${yr}-08-05`, entries: [{ id: EX.id, sets: [{ w: 100, r: 1, done: true }] }] },
+      { id: 'b', d: `${yr}-04-06`, entries: [{ id: EX.id, sets: [{ w: 60, r: 12, done: true }] }] },
     ])
     const tiles = [...container.querySelectorAll('.hv-xd-tile')].map(x => x.querySelector('small').textContent + ' ' + x.querySelector('b').textContent)
     expect(tiles).toEqual(['Heaviest · Best 1RM 100 kg', 'Best set 60 kg × 12'])
