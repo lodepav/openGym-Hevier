@@ -413,7 +413,16 @@ const AUTO_BACKUP_NAME = /^opengym-backup-\d{4}-\d{2}-\d{2}(-[2-9])?\.json$/
 // to the other install: writing it fails with EACCES, and that day went without a copy, silently.
 // The copy then goes under the day's next name (-2 up to -9), which this install owns after its first write.
 // The other install's files stay where they are; this one cannot see them to prune them.
-export async function writeAutoBackup(state) {
+// [hevier] S77: serialize auto-backup writes in call order so an earlier snapshot cannot finish last and overwrite a newer one
+let autoBackupChain = Promise.resolve()
+export function writeAutoBackup(state) {
+  const run = () => writeAutoBackupNow(state)
+  const p = autoBackupChain.then(run, run)
+  autoBackupChain = p.catch(() => {})
+  return p
+}
+async function writeAutoBackupNow(state) {
+// [/hevier]
   const day = todayISO()
   // A folder the person chose (Android, #161) comes first. When it can no longer be written —
   // the permission revoked, the folder deleted, the sync app gone — the copy goes to the default

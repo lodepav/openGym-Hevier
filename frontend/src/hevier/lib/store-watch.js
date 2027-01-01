@@ -26,12 +26,14 @@ export const watchS = (subscribe, keys) => cb => subscribe((a, b) => {
 
 /**
  * The store as every fork `init*` helper takes it: `get()` the state S, `update(fn)` a change to
- * it, `watch(keys)` a subscribe that wakes only when one of those fields of S changed,
- * `subscribe(fn)` to the whole store (`fn(state, previous)`), and `toast(msg, opts)`.
+ * it, `autoBackupNow()` the day's auto-backup, `watch(keys)` a subscribe that wakes only when one
+ * of those fields of S changed, `subscribe(fn)` to the whole store (`fn(state, previous)`), and
+ * `toast(msg, opts)`.
  */
 export const storeAdapter = (useStore, toast) => ({
   get: () => useStore.getState().S,
   update: fn => useStore.getState().update(fn),
+  autoBackupNow: () => useStore.getState().autoBackupNow(),
   watch: keys => watchS(useStore.subscribe, keys),
   subscribe: fn => useStore.subscribe(fn),
   toast,

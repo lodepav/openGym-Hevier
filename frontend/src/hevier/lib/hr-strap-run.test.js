@@ -3,7 +3,7 @@
 // live. The native plugin is played in memory, the store by a plain object.
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-const h = vi.hoisted(() => ({ calls: [], listeners: {}, files: new Map() }))
+const h = vi.hoisted(() => ({ calls: [], listeners: {}, files: new Map(), recText: '' }))
 vi.mock('../../lib/mobile.js', () => ({
   MOBILE: true,
   isAndroid: async () => true,
@@ -17,27 +17,28 @@ vi.mock('@capacitor/core', () => ({
     sessions: async () => ({ sessions: [] }),
     start: async arg => { h.calls.push(['start', arg.session, arg.address]) },
     stop: async () => { h.calls.push(['stop']) },
-    recording: async arg => { h.calls.push(['recording', arg.session]); return { text: '' } },
+    recording: async arg => { h.calls.push(['recording', arg.session]); return { text: h.recText } },
     clear: async arg => { h.calls.push(['clear', arg.session]) },
   }),
 }))
 
 const flush = () => new Promise(r => setTimeout(r, 0))
 const settled = async () => { for (let i = 0; i < 10; i++) await flush() }
-let run, S, watchers
+let run, S, watchers, backups
 const store = {
   get: () => S,
   update: fn => fn(S),
+  autoBackupNow: () => backups.push(structuredClone(S)),
   watch: () => cb => watchers.push(cb),
 }
 const bump = () => watchers.forEach(cb => cb())
 
 beforeEach(async () => {
   vi.resetModules()
-  h.calls = []; h.listeners = {}; h.files.clear()
+  h.calls = []; h.listeners = {}; h.files.clear(); h.recText = ''
   h.files.set('hevier-hr-strap.json', JSON.stringify({ address: 'AA:AA:AA:AA:AA:AA', name: 'Helio' }))
   S = { workouts: [], active: { id: 'w1', entries: [] } }
-  watchers = []
+  watchers = []; backups = []
   run = await import('./hr-strap-run.js')
   run.initHrStrap(store)
   await vi.waitFor(() => expect(h.calls.length).toBe(1), { timeout: 5000 })
@@ -78,6 +79,18 @@ describe('hevier: the strap at run time (D79)', () => {
     await settled()
     expect(h.calls.slice(1)).toEqual([['stop']])
     await vi.waitFor(() => expect(h.calls.slice(1)).toEqual([['stop'], ['recording', 'w1'], ['clear', 'w1']]), { timeout: 3000 })
+    expect(backups).toHaveLength(0)
+  })
+
+  it('writes an auto-backup once strap heart rate merges into the saved workout', async () => {
+    h.recText = '2000 0682\n3000 068c\n'
+    S.workouts.push({ id: 'w1', start: 1000, end: 5000, entries: [] })
+    S.active = null
+    bump()
+    await settled()
+    await vi.waitFor(() => expect(h.calls.slice(1)).toEqual([['stop'], ['recording', 'w1'], ['clear', 'w1']]), { timeout: 3000 })
+    expect(backups).toHaveLength(1)
+    expect(backups[0].workouts[0].hr).toEqual({ avg: 135, max: 140, src: 'strap', n: 2 })
   })
 
   it('a discarded workout stops the service and lets its recording go unread', async () => {
