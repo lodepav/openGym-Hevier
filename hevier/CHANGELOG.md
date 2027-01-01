@@ -2,6 +2,19 @@
 
 Written by hevier/tools/release-notes.mjs at each release (D52).
 
+## 3.7.3 · 2027-01-01
+
+Based on openGym 1.4.5.
+
+### Fixes and changes
+
+- bump js-yaml, ws, glob, minimatch and axios for release gate CVEs
+- keep strap heart rate and finish fields in auto-backup
+- keep ExerciseDetails and Statistics tests passing in a new year
+- vite, semver, hono and domutils bumps for the weekly gate's CVEs, docs caught up with release-1.4.8
+- upstream's StreakCalendar test on a fixed clock, passing on any day (S76)
+- five upstream 1.4.7 fixes cherry-picked, 1.4.7 not merged (D151)
+
 ## 3.7.2 · 2026-12-11
 
 Based on openGym 1.4.5.
